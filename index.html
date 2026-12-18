@@ -557,19 +557,26 @@ function publishState(M) {
   if (s && s.B) net.emit('battle', viewBattle(s.B));
 }
 
+let dbErr = '';
 onValue(gameRef, snap => {
+  dbErr = '';
   if (!snap.exists()) {
     set(gameRef, norm(null));
     return;
   }
   cache = norm(snap.val());
   publishState(cache);
+}, err => {
+  dbErr = err && err.code ? err.code : (err && err.message ? err.message : 'DB_ERROR');
+  console.error('Firebase gameRef error:', err);
 });
 
 /* 도트 스프라이트는 별도 노드에서 1회 구독 (전투 턴 동기화 트래픽 분리) */
 onValue(spritesRef, snap => {
   sprites = snap.val() || {};
   net.emit('sprites', sprites);
+}, err => {
+  console.warn('Firebase spritesRef error:', err);
 });
 
 /* 턴 자동 진행 감시 (봇 1.2초 / 유저 미응답 45초 자동 패스) */
@@ -635,8 +642,8 @@ const net = {
       cache = norm(snap.val());
     }
     if (t === 'login') {
-      const u = cache.users.find(x => x.id === d.id && x.pw === d.pw);
-      if (!u) throw 0;
+      const u = cache.users.find(x => String(x.id).trim() === d.id && String(x.pw) === d.pw);
+      if (!u) { const e = new Error('아이디 또는 비밀번호가 일치하지 않습니다.'); e.code = 'AUTH'; throw e; }
       myUser = u;
       return { id: u.id, name: u.name, team: u.team, role: u.role, auto: (cache.auto && cache.auto[u.id]) || 0 };
     }
@@ -815,7 +822,7 @@ function route(){const h=location.hash||'#login';
  drawApply()}
 addEventListener('hashchange',route);
 function drawLogin(){me=null;myUser=null;app.innerHTML=`<div class="lg"><h1>VOWOFSILENCE</h1><input id="u" type="text" placeholder="USER ID" autocomplete="username"><input id="p" type="password" placeholder="PASSWORD" autocomplete="current-password"><label class="keep"><input type="checkbox" id="kp">로그인 유지</label><small id="er"></small></div>`;
- const go=async()=>{const id=$('#u').value.trim(),pw=$('#p').value;try{me=await net.send('login',{id,pw});if($('#kp').checked)safeSet('vos_auth',JSON.stringify({id,pw}));else safeDel('vos_auth');await net.send('slots');location.hash=me.role=='admin'?'#admin':'#apply';route()}catch(e){$('#er').textContent='아이디 또는 비밀번호가 일치하지 않습니다.'}};
+ const go=async()=>{const id=$('#u').value.trim(),pw=$('#p').value;$('#er').textContent='';try{me=await net.send('login',{id,pw});if($('#kp').checked)safeSet('vos_auth',JSON.stringify({id,pw}));else safeDel('vos_auth');await net.send('slots');const target=me.role=='admin'?'#admin':'#apply';if(location.hash==target)route();else location.hash=target}catch(e){const msg=e&&e.code=='AUTH'?e.message:`DB 연결/권한 오류(${(e&&(e.code||e.message))||dbErr||'네트워크 차단'}): Firebase Realtime Database 규칙(테스트 모드 30일 만료 등)을 확인해 주세요.`;$('#er').textContent=msg}};
  $('#p').onkeydown=e=>{if(e.key=='Enter')go()};$('#u').onkeydown=e=>{if(e.key=='Enter')$('#p').focus()};$('#u').focus()}
 function drawApply(){const ap=(t)=>{const[h]=t.split(':');return t+(+h>=12?' P.M':' A.M')},pills=a=>[0,1,2].map(i=>a[i]?`<div class="pl">${esc(a[i])}</div>`:`<div class="pl e">캐릭터 이름</div>`).join('');
  const lab={live:'현재 전투가 진행 중입니다.',done:'전투가 종료되었습니다.',full:'곧 전투가 시작됩니다.',cancel:'인원 미달로 미진행',open:'인원 모집 중'},w=getWins();
