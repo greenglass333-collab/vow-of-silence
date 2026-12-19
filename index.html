@@ -80,6 +80,8 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .bt>*{position:absolute}
 .home{left:37px;top:38px;border:1.5px solid #fff;color:#fff;border-radius:99px;padding:0 16px;height:32px;display:inline-flex;align-items:center;justify-content:center;font:900 18px/1 var(--f);font-stretch:125%;text-decoration:none;white-space:nowrap}
 .home:hover{background:#fff;color:#000}
+.th-btn{left:37px;top:82px;border:1.5px solid #fff;color:#fff;border-radius:99px;padding:0 14px;height:28px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:800 12px/1 var(--f);white-space:nowrap;transition:background .15s,color .15s}
+.th-btn:hover{background:#fff;color:#000}
 .od{left:748px;top:38px;height:32px;border:1.5px solid #fff;background:#fff;color:#000;border-radius:99px;padding:0 18px;display:none;align-items:center;gap:8px;font:800 13px/1 var(--f);letter-spacing:-.01em;white-space:nowrap}
 .od.on{display:inline-flex}
 .sk{left:37px;top:172px;width:112px;display:flex;flex-direction:column;gap:33px}
@@ -107,6 +109,10 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .cd i img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .tl{font:800 34px/1 var(--f);font-stretch:125%;white-space:nowrap}.tl:not(.r){left:209px;top:278px}.tl.r{right:449px;top:378px}
 .lb{left:209px;top:676px;border:1.5px solid #fff;border-radius:99px;padding:0 24px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;line-height:1}
+.tmr{right:437px;top:676px;border:1.5px solid #fff;border-radius:99px;padding:0 16px;height:34px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;transition:background .15s,color .15s}
+.tmr b{font:900 16px/1 var(--f);font-variant-numeric:tabular-nums}
+.tmr.urg{background:#fff;color:#000}
+.tmr.dim{opacity:.45}
 #tx{left:209px;top:720px;width:954px;height:112px;border:1.5px solid #fff;border-radius:36px;background:transparent;color:#fff;caret-color:#fff;resize:none;padding:18px 30px;font-size:15px;font-weight:700;line-height:1.5;outline-offset:4px}
 #tx::placeholder{color:#777}
 .score{left:1189px;top:39px;width:371px;height:161px;border:1.5px solid #fff;border-radius:48px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:14px}
@@ -145,6 +151,30 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .md button{border:1px solid var(--bg);border-radius:99px;padding:8px 20px;font-size:12px;font-weight:800;color:var(--bg);transition:background .15s,color .15s}
 .md button.ok{background:var(--bg);color:#000}
 .md button:hover{opacity:.85}
+/* 라이트 모드 (색반전 · 도트 이미지 원색 유지 · DB 미사용) */
+html.light .vp{background:#e0e0e0;color:#000}
+html.light .home,html.light .th-btn,html.light .lb,html.light .tmr,html.light .pn,html.light .cd,html.light #tx,html.light .score,html.light .score div,html.light .spec,html.light .spec span,html.light .chat,html.light .m p,html.light .skill b,html.light .skill div,html.light .skill em,html.light .skill:hover::after{border-color:#000;color:#000}
+html.light .skill b,html.light .skill:hover::after,html.light .score div{background:#e0e0e0}
+html.light .home:hover,html.light .th-btn:hover,html.light .od,html.light .tmr.urg,html.light .skill.sel div,html.light .skill.sel b,html.light .cd.tg{background:#000;color:#e0e0e0;border-color:#000}
+html.light .skill.sel em{color:#e0e0e0;border-color:#e0e0e0}
+html.light .skill:hover div,html.light .cd:hover{background:#cfcfcf}
+html.light .cd.tg:hover{background:#1a1a1a}
+html.light .cd.on{box-shadow:0 0 0 4px #e0e0e0,0 0 0 5.5px #000}
+html.light .cd i.has-img{background:#d2d2d2;border-color:#000}
+html.light .cd.tg i.has-img{background:#222;border-color:#e0e0e0}
+html.light .score::before{-webkit-text-stroke:1.5px #b8b8b8}
+html.light #tx{caret-color:#000}
+html.light #tx::placeholder{color:#666}
+html.light .chat header button{color:#000}
+html.light .ap{background:#f5f5f5;color:#000;border:2px solid #000;box-shadow:0 16px 40px rgba(0,0,0,.08)}
+html.light .win-bar span,html.light .au-bar a,html.light .au select,html.light .ap-lo,html.light .sl,html.light .pl,html.light .scb,html.light .bs button,html.light .pips i,html.light .up button,html.light .hs-box,html.light .hs-win.draw{border-color:#000;color:#000}
+html.light .au select{background:#f5f5f5}
+html.light .tm,html.light .hs-win,html.light .pips i.on{background:#000;color:#f5f5f5}
+html.light .au-bar a:hover,html.light .ap-lo:hover,html.light .bs button:hover:not(:disabled),html.light .up button:hover:not(:disabled){background:#000;color:#f5f5f5}
+html.light .bk{color:#000}
+html.light .md{background:#f5f5f5;color:#000;border-color:#000}
+html.light .md button{border-color:#000;color:#000}
+html.light .md button.ok{background:#000;color:#f5f5f5}
 </style></head><body><div id="app"></div>
 <input id="sp-file" type="file" accept="image/png,image/webp,image/gif" style="display:none">
 <div class="md-bg" id="md-bg"><div class="md"><p id="md-tx"></p><div class="md-bs"><button id="md-no">취소</button><button class="ok" id="md-ok">확인</button></div></div></div>
@@ -165,6 +195,7 @@ const firebaseConfig = {
 
 const ZERO = () => ({ stu: 0, inc: 0, pro: 0, hea: 0, exp: 0 });
 const OVERDRIVE_ROUND = 8; // 후반 가속(전투 격화) 발동 라운드
+const TURN_LIMIT_MS = 60000; // 턴당 제한 시간 1분(60초)
 const SPRITE_MAX_RAW = 2 * 1024 * 1024; // 원본 파일 최대 2MB
 const SPRITE_MAX_PX = 128; // 도트 자동 리사이즈 상한 (54px 카드 기준 2배 이상 고화질 유지)
 const SPRITE_MAX_BYTES = 100 * 1024; // DB 저장 최종 상한 100KB
@@ -308,8 +339,8 @@ const sys = (B, text) => B.log.push({ k: 'sys', text });
 const isIncBlocked = (u, turn) => !!(u && u.lastInc > 0 && turn <= u.lastInc + 1);
 
 function viewBattle(B) {
-  const t = x => B.units.filter(u => u.team === x).map(u => ({ id: u.id, name: u.name, hp: u.hp, tags: tg(u), uses: u.uses, lv: u.lv, lastInc: u.lastInc || 0 }));
-  return { n: B.n, turn: B.turn, cur: B.cur || null, teams: { P: t('P'), D: t('D') }, score: B.sc, spec: Object.values(B.spec || {}), log: B.log, over: B.over };
+  const t = x => B.units.filter(u => u.team === x).map(u => ({ id: u.id, name: u.name, hp: u.hp, tags: tg(u), uses: u.uses, lv: u.lv, lastInc: u.lastInc || 0, bot: !!u.bot }));
+  return { n: B.n, turn: B.turn, cur: B.cur || null, turnStart: B.turnStart || Date.now(), teams: { P: t('P'), D: t('D') }, score: B.sc, spec: Object.values(B.spec || {}), log: B.log, over: B.over };
 }
 
 function startBattle(s, users) {
@@ -579,7 +610,7 @@ onValue(spritesRef, snap => {
   console.warn('Firebase spritesRef error:', err);
 });
 
-/* 턴 자동 진행 감시 (봇 1.2초 / 유저 미응답 45초 자동 패스) */
+/* 턴 자동 진행 감시 (봇 1.2초 / 유저 미응답 1분 자동 패스) */
 setInterval(async () => {
   if (!cache || !myUser || !watchSlot || busy) return;
   const s = cache.S[watchSlot - 1];
@@ -587,7 +618,7 @@ setInterval(async () => {
   const curU = s.B.units.find(u => u.id === s.B.cur);
   if (!curU) return;
   const elapsed = Date.now() - (s.B.turnStart || 0);
-  const limit = curU.bot ? 1200 : 45000;
+  const limit = curU.bot ? 1200 : TURN_LIMIT_MS;
   if (elapsed < limit) return;
   busy = true;
   try {
@@ -771,6 +802,18 @@ const $=s=>document.querySelector(s),app=$('#app');
 let me=null,slots=[],hist=[],B=null,cur=0,sel={k:null,t:null},uploadTarget=null,modalCb=null;
 const STL={open:'모집 중',full:'정원 마감',live:'전투 진행 중',done:'종료',cancel:'미진행'};
 const getWins=()=>({P:hist.filter(h=>h.w=='P').length,D:hist.filter(h=>h.w=='D').length});
+let isLight = safeGet('vos_theme') === 'light';
+function applyTheme(v) {
+  isLight = !!v;
+  document.documentElement.classList.toggle('light', isLight);
+  safeSet('vos_theme', isLight ? 'light' : 'dark');
+  document.querySelectorAll('[data-theme-toggle]').forEach(el => {
+    el.textContent = el.classList.contains('th-btn')
+      ? (isLight ? '☾ DARK' : '☀ LIGHT')
+      : (isLight ? '☾ 다크 모드' : '☀ 라이트 모드');
+  });
+}
+applyTheme(isLight);
 
 function askConfirm(text, onOk) {
   $('#md-tx').textContent = text;
@@ -828,7 +871,7 @@ function drawApply(){const ap=(t)=>{const[h]=t.split(':');return t+(+h>=12?' P.M
  const lab={live:'현재 전투가 진행 중입니다.',done:'전투가 종료되었습니다.',full:'곧 전투가 시작됩니다.',cancel:'인원 미달로 미진행',open:'인원 모집 중'},w=getWins();
  app.innerHTML=`<div class="ap-wrap"><div class="ap"><h2>전투 신청</h2>
  <div class="win-bar"><span>불사조 기사단<b>${w.P}승</b></span><span>죽음을 먹는 자<b>${w.D}승</b></span></div>
- <div class="au-bar"><a href="#upgrade">스킬 강화 ▶</a><a href="#history">전투 내역 ▶</a><label class="au">자정 자동 신청 <select id="au"><option value="0">사용 안 함</option>${slots.map(s=>`<option value="${s.n}" ${me.auto==s.n?'selected':''}>${s.n}타임</option>`).join('')}</select></label><button class="ap-lo" id="lo">로그아웃</button></div>
+ <div class="au-bar"><a href="#upgrade">스킬 강화 ▶</a><a href="#history">전투 내역 ▶</a><label class="au">자정 자동 신청 <select id="au"><option value="0">사용 안 함</option>${slots.map(s=>`<option value="${s.n}" ${me.auto==s.n?'selected':''}>${s.n}타임</option>`).join('')}</select></label><button class="ap-lo" data-theme-toggle>${isLight?'☾ 다크 모드':'☀ 라이트 모드'}</button><button class="ap-lo" id="lo">로그아웃</button></div>
  ${slots.map(s=>{const mine=inSlot(s),left=me.team?3-s[me.team].length:0,play=mine&&(s.status=='live'||s.status=='done');
  return`<section class="sl"><div class="hd"><span>${s.n}타임</span><span class="tm">${ap(s.time)}</span></div>
  <div class="scb"><span>SCORE</span><div class="nums"><b>${s.score[0]}</b><b>${s.score[1]}</b></div><small>PHOENIX · DEATH EATER</small></div>
@@ -859,7 +902,8 @@ app.onchange=async e=>{
  }
 };
 
-app.onclick=async e=>{const b=e.target.closest('button[data-a]'),f=e.target.closest('[data-f]');
+app.onclick=async e=>{if(e.target.closest('[data-theme-toggle]')){applyTheme(!isLight);return}
+ const b=e.target.closest('button[data-a]'),f=e.target.closest('[data-f]');
  if(b){const n=+b.dataset.n,a=b.dataset.a;if(a=='watch')location.hash='#battle/'+n;else net.send(a,{n}).catch(()=>{})}
  const up=e.target.closest('[data-up]');if(up)net.send('upgrade',{skill:up.dataset.up}).then(drawUp).catch(()=>{});
  if(e.target.dataset.r)net.send('resetStats',{id:e.target.dataset.r}).then(drawAdmin);
@@ -895,13 +939,14 @@ async function drawAdmin(){const us=await net.send('users'),w=getWins();
  <div class="tbl-wrap"><table><tr><th>도트</th><th>아이디</th><th>캐릭터</th><th>진영</th><th>경험치</th><th>스킬 단계</th><th></th></tr>${us.filter(u=>u.role!='admin').map(u=>{const img=sprites[u.id];return`<tr><td><div class="sp-cell"><div class="sp-thumb">${img?`<img src="${img}" alt="${esc(u.name)}">`:'없음'}</div><button class="sub" data-sp="${esc(u.id)}">${img?'변경':'등록'}</button>${img?`<button class="sub" data-sp-del="${esc(u.id)}" aria-label="도트 삭제">×</button>`:''}</div></td><td>${esc(u.id)}</td><td>${esc(u.name)}</td><td><select data-team="${esc(u.id)}"><option value="P" ${u.team=='P'?'selected':''}>불사조</option><option value="D" ${u.team=='D'?'selected':''}>죽음</option></select></td><td>${u.xp}</td><td>${Object.values(u.lv).join('/')}</td><td><button class="sub" data-r="${esc(u.id)}">초기화</button> <button data-d="${esc(u.id)}">삭제</button></td></tr>`}).join('')}</table></div>
  <small>스킬 단계 순서: 스투페파이/인센디오/프로테고/치유/엑스펠리아무스. 진영 변경 시 기존 경험치·스킬·과거 전적은 유지되며, 진행 중인 전투에 참여 중인 캐릭터는 변경할 수 없습니다.</small>
  <small>도트 이미지: PNG/WebP/GIF (원본 최대 2MB, 128×128px 초과 시 픽셀 선명도를 유지해 자동 리사이징 · 최종 100KB 이하 별도 노드 저장)</small>
- <div><button id="ra">전체 스탯 초기화</button><button id="rh">전투 내역·승수 초기화</button><button class="sub" id="lo">로그아웃</button></div></div></div>`}
+ <div><button id="ra">전체 스탯 초기화</button><button id="rh">전투 내역·승수 초기화</button><button class="sub" data-theme-toggle>${isLight?'☾ 다크 모드':'☀ 라이트 모드'}</button><button class="sub" id="lo">로그아웃</button></div></div></div>`}
 function buildBattle(){
  app.innerHTML=`<div class="vp"><div class="bt"><a class="home" href="${me.role=='admin'?'#admin':'#apply'}">◀HOME</a>
+ <button class="th-btn" data-theme-toggle>${isLight?'☾ DARK':'☀ LIGHT'}</button>
  <div class="od" id="od">⚡ 전투 격화 · 공격 +30% · 방어/회복 -30%</div>
  <div class="sk">${Object.entries(SK).map(([k,v])=>`<div class="skill" data-k="${k}" data-tip="${v[2]}"><b>${v[0]}</b><div><em></em></div></div>`).join('')}</div>
  <div class="pn" id="pp"></div><h3 class="tl">Order Of The Phoenix</h3><h3 class="tl r">Death Eater</h3><div class="pn" id="dp"></div>
- <div class="lb" id="lb">사용 주문 이름</div><textarea id="tx" placeholder="이곳에 지문을 입력합니다."></textarea>
+ <div class="lb" id="lb">사용 주문 이름</div><div class="tmr dim" id="tmr"><span>TIME</span><b>01:00</b></div><textarea id="tx" placeholder="이곳에 지문을 입력합니다."></textarea>
  <div class="score"><div>PHOENIX<b id="sp">0</b></div><div>DEATH<b id="sd">0</b></div></div><div class="spec" id="spec"></div>
  <div class="chat"><header><span id="clk"></span><button id="fold" aria-label="채팅 접기">▼</button></header><div id="msgs"></div></div></div></div>`;
  $('#tx').onkeydown=e=>{if(e.isComposing||e.key!='Enter'||e.shiftKey)return;e.preventDefault();
@@ -933,7 +978,22 @@ function upd0(){if(!B||!$('#pp'))return;const mt=myUnit(),mine=mt&&B.cur==mt.id;
  $('#tx').placeholder=!mt?'관전 중입니다.':B.over?'전투가 종료되었습니다.':mine?'내 차례입니다. 지문을 입력하고 Enter를 누르세요.':(c?c.name+'의 차례입니다.':'');
  const box=$('#msgs'),stick=box.scrollTop+box.clientHeight>=box.scrollHeight-40;
  box.innerHTML=B.log.map(l=>l.k=='sys'?`<div class="s">${esc(l.text)}</div>`:`<div class="m"><b>${esc(l.name)}${l.to?' ▸ '+esc(l.to):''}</b><br><p>${esc(l.text)}</p><small>${l.turn}번째 턴</small></div>`).join('');
- if(stick)box.scrollTop=box.scrollHeight}
+ if(stick)box.scrollTop=box.scrollHeight;
+ updTimer()}
+function updTimer(){
+ const el=$('#tmr');
+ if(!el||!B)return;
+ const bEl=el.querySelector('b');
+ if(B.over||!B.cur){el.classList.add('dim');el.classList.remove('urg');if(bEl)bEl.textContent=B.over?'END':'--:--';return}
+ const c=allU().find(u=>u.id==B.cur);
+ if(c&&c.bot){el.classList.add('dim');el.classList.remove('urg');if(bEl)bEl.textContent='BOT';return}
+ const leftSec=Math.max(0,Math.ceil((TURN_LIMIT_MS-(Date.now()-(B.turnStart||Date.now())))/1000));
+ const mm=String(Math.floor(leftSec/60)).padStart(2,'0'),ss=String(leftSec%60).padStart(2,'0');
+ if(bEl)bEl.textContent=`${mm}:${ss}`;
+ el.classList.remove('dim');
+ el.classList.toggle('urg',leftSec<=10);
+}
+setInterval(updTimer,250);
 const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1600,innerHeight/900)*.82);addEventListener('resize',fit);fit();
 
 /* 저장된 로그인 정보로 자동 로그인 시도 */
