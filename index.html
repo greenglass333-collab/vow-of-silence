@@ -87,26 +87,29 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .sk{left:37px;top:172px;width:112px;display:flex;flex-direction:column;gap:33px}
 .skill{position:relative;cursor:pointer;height:112px}
 .skill b{position:absolute;top:-14px;left:0;background:#000;border:1px solid #fff;font-size:11px;font-weight:800;height:18px;display:inline-flex;align-items:center;padding:0 6px;z-index:1;white-space:nowrap}
-.skill div{border:1px solid #fff;height:112px;display:flex;align-items:flex-end;justify-content:flex-end}
-.skill em{font:900 22px/1 var(--f);font-style:normal;width:40px;height:40px;display:grid;place-items:center;border-top:1px solid #fff;border-left:1px solid #fff;border-radius:8px 0 0 0}
+.skill div{position:relative;overflow:hidden;border:1px solid #fff;height:112px;display:flex;align-items:flex-end;justify-content:flex-end;background:#000}
+.skill .sk-ic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6px;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;z-index:0}
+.skill em{position:relative;z-index:2;background:#000;font:900 22px/1 var(--f);font-style:normal;width:40px;height:40px;display:grid;place-items:center;border-top:1px solid #fff;border-left:1px solid #fff;border-radius:8px 0 0 0}
 .skill:hover div{background:#222}
-.skill.sel div{background:#fff}.skill.sel em{color:#000;border-color:#000}.skill.sel b{background:#fff;color:#000}.skill.off{opacity:.35;pointer-events:none}
+.skill.sel div{background:#fff}.skill.sel em{background:#fff;color:#000;border-color:#000}.skill.sel b{background:#fff;color:#000}.skill.off{opacity:.35;pointer-events:none}
 .skill.cool em{font-size:12px;font-weight:800}
 .skill:hover::after{content:attr(data-tip);position:absolute;left:124px;top:30px;width:230px;background:#000;border:1px solid #fff;border-radius:14px;padding:10px 14px;font-size:12px;font-weight:700;line-height:1.5;z-index:9}
 .pn{border:1.5px solid #fff;border-radius:36px;padding:18px;display:grid;grid-template-columns:repeat(3,150px);gap:14px;width:513px;height:199px;align-content:center;justify-content:center}
 #pp{left:209px;top:68px}#dp{left:638px;top:422px}
-.cd{border:1.5px solid #fff;border-radius:24px;width:150px;height:150px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.cd{position:relative;overflow:hidden;border:1.5px solid #fff;border-radius:24px;width:150px;height:150px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;background:#000}
 .cd:hover{background:#1a1a1a}
 .cd.tg{background:#fff;color:#000}.cd.on{box-shadow:0 0 0 4px #000,0 0 0 5.5px #fff}.cd.dead{opacity:.35}
-.cd span{align-self:flex-start;border:1px solid currentColor;border-radius:99px;padding:4px 12px;font-size:11px;font-weight:700;line-height:1;display:inline-flex;align-items:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cd>div{position:static;display:flex;justify-content:space-between;align-items:flex-end;gap:4px}
-.cd-l{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.cd-nm{font-size:11px;font-weight:800;line-height:1.15;opacity:.88;margin-bottom:3px;max-width:66px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cd b{font:900 32px/1 var(--f);font-stretch:110%;letter-spacing:-.02em}
-.cd i{font-style:normal;border:1px solid currentColor;border-radius:10px;width:46px;height:46px;display:grid;place-items:center;font-size:10px;font-weight:700;text-align:center;overflow:hidden;line-height:1.2;padding:2px;flex-shrink:0}
-.cd i.has-img{width:54px;height:54px;padding:2px;background:#000}
-.cd.tg i.has-img{background:#111;border-color:#000}
-.cd i img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.cd .cd-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;image-rendering:crisp-edges;z-index:0;pointer-events:none}
+.cd.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 76%);z-index:1;pointer-events:none}
+.cd.has-img.tg::after{background:linear-gradient(to top,rgba(255,255,255,.92) 0%,rgba(255,255,255,.45) 48%,rgba(255,255,255,0) 78%)}
+.cd.has-img.tg{box-shadow:inset 0 0 0 3px #fff}
+.cd.has-img.tg.on{box-shadow:inset 0 0 0 3px #fff,0 0 0 4px #000,0 0 0 5.5px #fff}
+.cd span{position:relative;z-index:2;align-self:flex-start;border:1px solid currentColor;border-radius:99px;padding:4px 11px;font-size:11px;font-weight:700;line-height:1;display:inline-flex;align-items:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd.has-img span{background:rgba(0,0,0,.72);color:#fff;border-color:#fff}
+.cd.has-img.tg span{background:#fff;color:#000;border-color:#000}
+.cd-l{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;min-width:0;width:100%}
+.cd-nm{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:12px;font-weight:800;line-height:1.2;opacity:.92;margin-bottom:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd b{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:800;font-size:32px;line-height:1;letter-spacing:-.03em;font-stretch:100%;font-variant-numeric:tabular-nums}
 .tl{font:800 34px/1 var(--f);font-stretch:125%;white-space:nowrap}.tl:not(.r){left:209px;top:278px}.tl.r{right:449px;top:378px}
 .lb{left:209px;top:676px;border:1.5px solid #fff;border-radius:99px;padding:0 24px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;line-height:1}
 .tmr{right:437px;top:676px;border:1.5px solid #fff;border-radius:99px;padding:0 16px;height:34px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;transition:background .15s,color .15s}
@@ -141,6 +144,12 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .sp-cell{display:flex;align-items:center;gap:6px}
 .sp-thumb{width:34px;height:34px;border:1px solid #000;border-radius:8px;background:#000;display:grid;place-items:center;overflow:hidden;flex-shrink:0;color:rgba(224,224,224,.45);font-size:9px}
 .sp-thumb img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.sk-adm{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.sk-adm-item{border:1px solid #000;border-radius:16px;padding:8px 10px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.35)}
+.sk-adm-meta{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.sk-adm-meta b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-adm-btns{display:flex;gap:4px}
+.sk-adm-btns button{padding:3px 8px;font-size:11px}
 #adm-msg,#ae{font-size:12px;min-height:16px;font-weight:800}
 /* 확인 모달 (기존 모노크롬 톤 유지) */
 .md-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:99;padding:16px}
@@ -151,20 +160,31 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .md button{border:1px solid var(--bg);border-radius:99px;padding:8px 20px;font-size:12px;font-weight:800;color:var(--bg);transition:background .15s,color .15s}
 .md button.ok{background:var(--bg);color:#000}
 .md button:hover{opacity:.85}
-/* 라이트 모드 (색반전 · 도트 이미지 원색 유지 · DB 미사용) */
-html.light .vp{background:#e0e0e0;color:#000}
-html.light .home,html.light .th-btn,html.light .lb,html.light .tmr,html.light .pn,html.light .cd,html.light #tx,html.light .score,html.light .score div,html.light .spec,html.light .spec span,html.light .chat,html.light .m p,html.light .skill b,html.light .skill div,html.light .skill em,html.light .skill:hover::after{border-color:#000;color:#000}
-html.light .skill b,html.light .skill:hover::after,html.light .score div{background:#e0e0e0}
-html.light .home:hover,html.light .th-btn:hover,html.light .od,html.light .tmr.urg,html.light .skill.sel div,html.light .skill.sel b,html.light .cd.tg{background:#000;color:#e0e0e0;border-color:#000}
-html.light .skill.sel em{color:#e0e0e0;border-color:#e0e0e0}
-html.light .skill:hover div,html.light .cd:hover{background:#cfcfcf}
+/* 라이트 모드 (검정·하양 고대비 포인트 · 도트/아이콘 원색 유지 · DB 미사용) */
+html.light .vp{background:#e6e6e6;color:#000}
+html.light .th-btn,html.light .tmr,html.light .pn,html.light .cd,html.light #tx,html.light .score,html.light .spec,html.light .spec span,html.light .chat,html.light .m p,html.light .skill div,html.light .skill:hover::after{border-color:#000;color:#000}
+html.light .pn,html.light .skill div,html.light #tx,html.light .score,html.light .spec,html.light .chat,html.light .tmr,html.light .th-btn,html.light .skill:hover::after{background:#fff}
+html.light .cd{background:#f7f7f7}
+html.light .m p{background:#f2f2f2}
+html.light .home,html.light .lb,html.light .od,html.light .tmr.urg,html.light .score div,html.light .skill b,html.light .skill em,html.light .cd span,html.light .cd.tg{background:#000;color:#fff;border-color:#000}
+html.light .home:hover{background:#fff;color:#000}
+html.light .th-btn:hover{background:#000;color:#fff}
+html.light .skill:hover div,html.light .cd:hover{background:#ededed}
+html.light .skill.sel div{background:#000;color:#fff}
+html.light .skill.sel b{background:#fff;color:#000;border-color:#000}
+html.light .skill.sel em{background:#fff;color:#000;border-color:#000}
 html.light .cd.tg:hover{background:#1a1a1a}
-html.light .cd.on{box-shadow:0 0 0 4px #e0e0e0,0 0 0 5.5px #000}
-html.light .cd i.has-img{background:#d2d2d2;border-color:#000}
-html.light .cd.tg i.has-img{background:#222;border-color:#e0e0e0}
-html.light .score::before{-webkit-text-stroke:1.5px #b8b8b8}
+html.light .cd.tg span{background:#fff;color:#000;border-color:#fff}
+html.light .cd.on{box-shadow:0 0 0 4px #fff,0 0 0 5.5px #000}
+html.light .cd.has-img::after{background:linear-gradient(to top,rgba(255,255,255,.92) 0%,rgba(255,255,255,.42) 46%,rgba(255,255,255,0) 76%)}
+html.light .cd.has-img.tg::after{background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.4) 48%,rgba(0,0,0,0) 78%)}
+html.light .cd.has-img.tg{box-shadow:inset 0 0 0 3px #000}
+html.light .cd.has-img.tg.on{box-shadow:inset 0 0 0 3px #000,0 0 0 4px #fff,0 0 0 5.5px #000}
+html.light .cd.has-img span{background:#000;color:#fff;border-color:#000}
+html.light .cd.has-img.tg span{background:#fff;color:#000;border-color:#000}
+html.light .score::before{-webkit-text-stroke:1.5px #d4d4d4}
 html.light #tx{caret-color:#000}
-html.light #tx::placeholder{color:#666}
+html.light #tx::placeholder{color:#777}
 html.light .chat header button{color:#000}
 html.light .ap{background:#f5f5f5;color:#000;border:2px solid #000;box-shadow:0 16px 40px rgba(0,0,0,.08)}
 html.light .win-bar span,html.light .au-bar a,html.light .au select,html.light .ap-lo,html.light .sl,html.light .pl,html.light .scb,html.light .bs button,html.light .pips i,html.light .up button,html.light .hs-box,html.light .hs-win.draw{border-color:#000;color:#000}
@@ -692,6 +712,12 @@ const net = {
       await set(ref(db, `vow_of_silence_sprites/${d.id}`), d.dataUrl || null);
       return 1;
     }
+    if (t === 'setSkillSprite') {
+      adm();
+      if (!d.skill || !SK[d.skill]) throw 0;
+      await set(ref(db, `vow_of_silence_sprites/_skills/${d.skill}`), d.dataUrl || null);
+      return 1;
+    }
     if (t === 'act') {
       const bRef = ref(db, `vow_of_silence_game/S/${d.n - 1}/B`);
       const snap = await get(bRef);
@@ -827,13 +853,18 @@ $('#sp-file').onchange = async e => {
   const file = e.target.files && e.target.files[0];
   e.target.value = '';
   if (!file || !uploadTarget) return;
-  const uid = uploadTarget;
+  const target = uploadTarget;
   uploadTarget = null;
-  admMsg('도트 이미지를 최적화하는 중...');
+  admMsg('이미지를 최적화하는 중...');
   try {
     const dataUrl = await processSpriteFile(file);
-    await net.send('setSprite', { id: uid, dataUrl });
-    admMsg(`도트 이미지가 저장되었습니다. (${uid})`);
+    if (target.kind === 'skill') {
+      await net.send('setSkillSprite', { skill: target.id, dataUrl });
+      admMsg(`${SK[target.id][0]} 주문 아이콘이 저장되었습니다.`);
+    } else {
+      await net.send('setSprite', { id: target.id, dataUrl });
+      admMsg(`캐릭터 도트 이미지가 저장되었습니다. (${target.id})`);
+    }
   } catch (err) {
     admMsg(err && err.message ? err.message : '이미지 업로드에 실패했습니다.');
   }
@@ -907,8 +938,10 @@ app.onclick=async e=>{if(e.target.closest('[data-theme-toggle]')){applyTheme(!is
  if(b){const n=+b.dataset.n,a=b.dataset.a;if(a=='watch')location.hash='#battle/'+n;else net.send(a,{n}).catch(()=>{})}
  const up=e.target.closest('[data-up]');if(up)net.send('upgrade',{skill:up.dataset.up}).then(drawUp).catch(()=>{});
  if(e.target.dataset.r)net.send('resetStats',{id:e.target.dataset.r}).then(drawAdmin);
- if(e.target.dataset.sp){uploadTarget=e.target.dataset.sp;$('#sp-file').click();return}
+ if(e.target.dataset.sp){uploadTarget={kind:'char',id:e.target.dataset.sp};$('#sp-file').click();return}
  if(e.target.dataset.spDel){const id=e.target.dataset.spDel;net.send('setSprite',{id,dataUrl:null}).then(()=>admMsg(`도트 이미지가 삭제되었습니다. (${id})`)).catch(()=>admMsg('이미지 삭제에 실패했습니다.'));return}
+ if(e.target.dataset.skSp){uploadTarget={kind:'skill',id:e.target.dataset.skSp};$('#sp-file').click();return}
+ if(e.target.dataset.skSpDel){const k=e.target.dataset.skSpDel;net.send('setSkillSprite',{skill:k,dataUrl:null}).then(()=>admMsg(`${SK[k][0]} 주문 아이콘이 삭제되었습니다.`)).catch(()=>admMsg('아이콘 삭제에 실패했습니다.'));return}
  if(e.target.id=='ra')askConfirm('모든 계정의 경험치와 스킬 단계를 초기화할까요?',()=>net.send('resetStats',{id:'all'}).then(drawAdmin));
  if(e.target.id=='rh')askConfirm('모든 전투 내역과 진영 승리 횟수를 초기화할까요?',()=>net.send('resetHistory').then(()=>admMsg('전투 내역과 승수가 초기화되었습니다.')));
  if(e.target.id=='gh')location.hash='#history';
@@ -934,7 +967,10 @@ async function drawAdmin(){const us=await net.send('users'),w=getWins();
  app.innerHTML=`<div class="ad-wrap"><div class="ad"><h2>운영 페이지</h2><h3>전투 시간</h3>
  ${slots.map(s=>`<div><b>${s.n}타임</b><input type="time" data-t="${s.n}" value="${s.time}"><span data-st="${s.n}">${STL[s.status]}</span><button data-f="${s.n}">봇으로 채우고 즉시 시작</button><button class="sub" data-w="${s.n}">관전</button></div>`).join('')}
  <div id="adm-msg">${esc(prevMsg)}</div>
- <div><button id="sv">시간 저장</button><button class="sub" id="rs">신청 초기화</button><button class="sub" id="gh">전투 내역 보기 (${w.P}승 : ${w.D}승)</button></div><h3>계정 관리</h3>
+ <div><button id="sv">시간 저장</button><button class="sub" id="rs">신청 초기화</button><button class="sub" id="gh">전투 내역 보기 (${w.P}승 : ${w.D}승)</button></div>
+ <h3>주문 아이콘</h3>
+ <div class="sk-adm">${Object.keys(SK).map(k=>{const ic=(sprites._skills||{})[k];return`<div class="sk-adm-item"><div class="sp-thumb">${ic?`<img src="${ic}" alt="${esc(SK[k][0])}">`:'없음'}</div><div class="sk-adm-meta"><b>${esc(SK[k][0])}</b><div class="sk-adm-btns"><button class="sub" data-sk-sp="${k}">${ic?'변경':'등록'}</button>${ic?`<button class="sub" data-sk-sp-del="${k}" aria-label="아이콘 삭제">×</button>`:''}</div></div></div>`}).join('')}</div>
+ <h3>계정 관리</h3>
  <div><input id="ni" placeholder="아이디"><input id="np" placeholder="비밀번호"><input id="nn" placeholder="캐릭터 이름"><select id="nt"><option value="P">불사조 기사단</option><option value="D">죽음을 먹는 자</option></select><button id="na">추가</button></div><small id="ae"></small>
  <div class="tbl-wrap"><table><tr><th>도트</th><th>아이디</th><th>캐릭터</th><th>진영</th><th>경험치</th><th>스킬 단계</th><th></th></tr>${us.filter(u=>u.role!='admin').map(u=>{const img=sprites[u.id];return`<tr><td><div class="sp-cell"><div class="sp-thumb">${img?`<img src="${img}" alt="${esc(u.name)}">`:'없음'}</div><button class="sub" data-sp="${esc(u.id)}">${img?'변경':'등록'}</button>${img?`<button class="sub" data-sp-del="${esc(u.id)}" aria-label="도트 삭제">×</button>`:''}</div></td><td>${esc(u.id)}</td><td>${esc(u.name)}</td><td><select data-team="${esc(u.id)}"><option value="P" ${u.team=='P'?'selected':''}>불사조</option><option value="D" ${u.team=='D'?'selected':''}>죽음</option></select></td><td>${u.xp}</td><td>${Object.values(u.lv).join('/')}</td><td><button class="sub" data-r="${esc(u.id)}">초기화</button> <button data-d="${esc(u.id)}">삭제</button></td></tr>`}).join('')}</table></div>
  <small>스킬 단계 순서: 스투페파이/인센디오/프로테고/치유/엑스펠리아무스. 진영 변경 시 기존 경험치·스킬·과거 전적은 유지되며, 진행 중인 전투에 참여 중인 캐릭터는 변경할 수 없습니다.</small>
@@ -959,10 +995,15 @@ function flash(t){const l=$('#lb');if(l)l.textContent=t;setTimeout(upd,1600)}
 function upd(){try{upd0()}catch(e){const m=$('#msgs');if(m)m.textContent='화면 오류: '+e.message}}
 function upd0(){if(!B||!$('#pp'))return;const mt=myUnit(),mine=mt&&B.cur==mt.id;
  if(sel.k=='inc'&&mt&&isIncBlocked(mt,B.turn))sel.k=null;
- const unit=u=>{const img=sprites[u.id];return`<div class="cd ${u.hp<=0?'dead':''} ${B.cur==u.id?'on':''} ${sel.t==u.id?'tg':''}" data-u="${u.id}"><span>${u.tags.join(' · ')||'정상'}</span><div><div class="cd-l">${img?`<div class="cd-nm">${esc(u.name)}</div>`:''}<b>${u.hp}</b></div><i class="${img?'has-img':''}">${img?`<img src="${img}" alt="${esc(u.name)}">`:esc(u.name)}</i></div></div>`};
+ const unit=u=>{const img=sprites[u.id];return`<div class="cd ${img?'has-img':''} ${u.hp<=0?'dead':''} ${B.cur==u.id?'on':''} ${sel.t==u.id?'tg':''}" data-u="${u.id}">${img?`<img class="cd-bg" src="${img}" alt="${esc(u.name)}">`:''}<span>${u.tags.join(' · ')||'정상'}</span><div class="cd-l"><div class="cd-nm">${esc(u.name)}</div><b>${u.hp}</b></div></div>`};
  $('#pp').innerHTML=B.teams.P.map(unit).join('');$('#dp').innerHTML=B.teams.D.map(unit).join('');
  const odEl=$('#od');if(odEl)odEl.classList.toggle('on',B.turn>=OVERDRIVE_ROUND&&!B.over);
+ const skIcons=sprites._skills||{};
  document.querySelectorAll('.skill').forEach(s=>{const k=s.dataset.k,n=mt?mt.uses[k]:0,cool=k=='inc'&&mt&&isIncBlocked(mt,B.turn);
+  const boxEl=s.querySelector('div');
+  let icEl=boxEl.querySelector('.sk-ic');
+  if(skIcons[k]){if(!icEl){icEl=document.createElement('img');icEl.className='sk-ic';boxEl.prepend(icEl)}if(icEl.src!==skIcons[k])icEl.src=skIcons[k];icEl.alt=SK[k][0]}
+  else if(icEl){icEl.remove()}
   s.querySelector('em').textContent=cool?'대기':k=='stu'?'∞':n;
   const lvk=mt?(mt.lv[k]||0):0;
   s.querySelector('b').textContent=SK[k][0]+(lvk?' Lv.'+lvk:'');
