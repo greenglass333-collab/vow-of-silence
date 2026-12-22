@@ -232,6 +232,7 @@ const firebaseConfig = {
 const ZERO = () => ({ stu: 0, inc: 0, pro: 0, hea: 0, exp: 0 });
 const OVERDRIVE_ROUND = 8; // 후반 가속(전투 격화) 발동 라운드
 const TURN_LIMIT_MS = 60000; // 턴당 제한 시간 1분(60초)
+const MAX_DAILY_PLAYS = 2; // 1인당 하루 최대 출전 횟수
 const SPRITE_MAX_RAW = 2 * 1024 * 1024; // 원본 파일 최대 2MB
 const SPRITE_MAX_PX = 128; // 도트 자동 리사이즈 상한 (54px 카드 기준 2배 이상 고화질 유지)
 const SPRITE_MAX_BYTES = 100 * 1024; // DB 저장 최종 상한 100KB
@@ -352,11 +353,11 @@ function norm(raw) {
   }));
   if (!raw || !raw.times) {
     const times = ['16:00', '17:00', '18:00', '19:00'];
-    return { day: today, times, auto: {}, users, history, S: initSlots(times, {}, users) };
+    return { day: today, times, auto: {}, users, history, dailyDone: {}, S: initSlots(times, {}, users) };
   }
   const times = Array.isArray(raw.times) ? raw.times : Object.values(raw.times);
   const auto = raw.auto || {};
-  if (raw.day !== today) return { day: today, times, auto, users, history, S: initSlots(times, auto, users) };
+  if (raw.day !== today) return { day: today, times, auto, users, history, dailyDone: {}, S: initSlots(times, auto, users) };
   const rawS = raw.S ? (Array.isArray(raw.S) ? raw.S : Object.values(raw.S)) : initSlots(times, auto, users);
   const S = rawS.map((s, i) => ({
     n: s.n || i + 1,
@@ -366,13 +367,18 @@ function norm(raw) {
     x: s.x || 0,
     B: normB(s.B, s.n || i + 1)
   }));
-  return { day: raw.day, times, auto, users, history, S };
+  return { day: raw.day, times, auto, users, history, dailyDone: raw.dailyDone || {}, S };
 }
 
 const tg = u => u.hp <= 0 ? ['행동 불능'] : [...(u.inc ? ['일시 불능'] : []), ...(u.hp < 30 ? ['빈사'] : []), ...(u.dot && u.dot.length ? ['지속 피해'] : [])];
 const st = s => s.B ? (s.B.over ? 'done' : 'live') : s.x ? 'cancel' : s.P.length + s.D.length === 6 ? 'full' : 'open';
 const sys = (B, text) => B.log.push({ k: 'sys', text });
 const isIncBlocked = (u, turn) => !!(u && u.lastInc > 0 && turn <= u.lastInc + 1);
+const dailyCount = (M, uid) => (M.S || []).filter(s => {
+  if (s.B) return s.B.units.some(u => u.id === uid);
+  if (s.x) return false;
+  return s.P.concat(s.D).some(u => u.id === uid);
+}).length;
 
 function viewBattle(B) {
   const t = x => B.units.filter(u => u.team === x).map(u => ({ id: u.id, name: u.name, hp: u.hp, tags: tg(u), uses: u.uses, lv: u.lv, lastInc: u.lastInc || 0, bot: !!u.bot }));
@@ -522,16 +528,31 @@ function finBattle(B, why) {
   B.over = { w };
   B.cur = null;
   sys(B, `전투 종료 (${why})\n${w ? (w === 'P' ? '불사조 기사단' : '죽음을 먹는 자') + '의 승리!' : '무승부'}`);
-  sys(B, w ? '경험치 지급 (참가자 한정)\n승리 진영 +5 EXP · 패배 진영 +2 EXP' : '경험치 지급 (참가자 한정)\n무승부 +3 EXP');
+  sys(B, w
+    ? '경험치 지급 (참가자 한정)\n1회차: 승리 +5 · 패배 +2 / 2회차: 승리 +3 · 패배 +1'
+    : '경험치 지급 (참가자 한정)\n1회차: 무승부 +3 / 2회차: 무승부 +2');
 }
 
 function finalizeRecord(M, slotNum, B) {
   if (!B || !B.over || B.xpGiven) return;
   const w = B.over.w || '';
+  M.dailyDone = M.dailyDone || {};
+  const secondNotes = [];
   B.units.filter(u => !u.bot).forEach(u => {
     const a = M.users.find(z => z.id === u.id);
-    if (a) a.xp = (a.xp || 0) + (w ? (u.team === w ? 5 : 2) : 3);
+    if (!a) return;
+    const prev = M.dailyDone[u.id] || 0;
+    const isSecond = prev >= 1;
+    const gain = w
+      ? (u.team === w ? (isSecond ? 3 : 5) : (isSecond ? 1 : 2))
+      : (isSecond ? 2 : 3);
+    a.xp = (a.xp || 0) + gain;
+    M.dailyDone[u.id] = prev + 1;
+    if (isSecond) secondNotes.push(`${u.name}(+${gain})`);
   });
+  if (secondNotes.length) {
+    sys(B, `당일 2회차 출전 차등 지급: ${secondNotes.join(', ')}`);
+  }
   const sl = M.S[slotNum - 1];
   M.history.unshift({
     day: M.day,
@@ -752,6 +773,7 @@ const net = {
       const u = M.users.find(x => x.id === myUser.id);
       const tm = u ? u.team : myUser.team;
       if (!s || s.B || s.x || !tm || s[tm].length >= 3 || s[tm].some(x => x.id === myUser.id)) throw 0;
+      if (dailyCount(M, myUser.id) >= MAX_DAILY_PLAYS) throw new Error('하루 최대 2회까지만 출전 신청할 수 있습니다.');
       s[tm].push({ id: myUser.id, name: u ? u.name : myUser.name, team: tm });
     } else if (t === 'cancel') {
       const s = M.S[d.n - 1];
@@ -844,6 +866,7 @@ const net = {
       await set(ref(db, `vow_of_silence_sprites/${d.id}`), null);
     } else if (t === 'resetDay') {
       adm();
+      M.dailyDone = {};
       M.S = initSlots(M.times, M.auto, M.users);
     }
     await set(gameRef, M);
@@ -919,6 +942,7 @@ net.on('sprites',()=>{
   if(location.hash=='#admin')drawAdmin();
 });
 const inSlot=s=>s.P.concat(s.D).includes(me.name);
+const myDailyUsed=()=>slots.filter(s=>s.status!='cancel'&&inSlot(s)).length;
 function route(){const h=location.hash||'#login';
  if(cur){net.send('leave',{n:cur});cur=0;B=null}
  if(h!='#login'&&!me)return location.hash='#login';
@@ -933,15 +957,15 @@ function drawLogin(){me=null;myUser=null;app.innerHTML=`<div class="lg"><h1>VOWO
  const go=async()=>{const id=$('#u').value.trim(),pw=$('#p').value;$('#er').textContent='';try{me=await net.send('login',{id,pw});if($('#kp').checked)safeSet('vos_auth',JSON.stringify({id,pw}));else safeDel('vos_auth');await net.send('slots');const target=me.role=='admin'?'#admin':'#apply';if(location.hash==target)route();else location.hash=target}catch(e){const msg=e&&e.code=='AUTH'?e.message:`DB 연결/권한 오류(${(e&&(e.code||e.message))||dbErr||'네트워크 차단'}): Firebase Realtime Database 규칙(테스트 모드 30일 만료 등)을 확인해 주세요.`;$('#er').textContent=msg}};
  $('#p').onkeydown=e=>{if(e.key=='Enter')go()};$('#u').onkeydown=e=>{if(e.key=='Enter')$('#p').focus()};$('#u').focus()}
 function drawApply(){const ap=(t)=>{const[h]=t.split(':');return t+(+h>=12?' P.M':' A.M')},pills=a=>[0,1,2].map(i=>a[i]?`<div class="pl">${esc(a[i])}</div>`:`<div class="pl e">캐릭터 이름</div>`).join('');
- const lab={live:'현재 전투가 진행 중입니다.',done:'전투가 종료되었습니다.',full:'곧 전투가 시작됩니다.',cancel:'인원 미달로 미진행',open:'인원 모집 중'},w=getWins();
+ const lab={live:'현재 전투가 진행 중입니다.',done:'전투가 종료되었습니다.',full:'곧 전투가 시작됩니다.',cancel:'인원 미달로 미진행',open:'인원 모집 중'},w=getWins(),used=myDailyUsed(),limitHit=used>=MAX_DAILY_PLAYS;
  app.innerHTML=`<div class="ap-wrap"><div class="ap"><h2>전투 신청</h2>
- <div class="win-bar"><span>불사조 기사단<b>${w.P}승</b></span><span>죽음을 먹는 자<b>${w.D}승</b></span></div>
+ <div class="win-bar"><span>불사조 기사단<b>${w.P}승</b></span><span>죽음을 먹는 자<b>${w.D}승</b></span><span>오늘 출전<b>${used}/${MAX_DAILY_PLAYS}회</b></span></div>
  <div class="au-bar"><a href="#upgrade">스킬 강화 ▶</a><a href="#history">전투 내역 ▶</a><label class="au">자정 자동 신청 <select id="au"><option value="0">사용 안 함</option>${slots.map(s=>`<option value="${s.n}" ${me.auto==s.n?'selected':''}>${s.n}타임</option>`).join('')}</select></label><button class="ap-lo" data-theme-toggle>${isLight?'☾ 다크 모드':'☀ 라이트 모드'}</button><button class="ap-lo" id="lo">로그아웃</button></div>
- ${slots.map(s=>{const mine=inSlot(s),left=me.team?3-s[me.team].length:0,play=mine&&(s.status=='live'||s.status=='done');
+ ${slots.map(s=>{const mine=inSlot(s),left=me.team?3-s[me.team].length:0,play=mine&&(s.status=='live'||s.status=='done'),dis=s.status!='open'||!me.team||(!mine&&(!left||limitHit));
  return`<section class="sl"><div class="hd"><span>${s.n}타임</span><span class="tm">${ap(s.time)}</span></div>
  <div class="scb"><span>SCORE</span><div class="nums"><b>${s.score[0]}</b><b>${s.score[1]}</b></div><small>PHOENIX · DEATH EATER</small></div>
  <div class="nm"><i>신청 현황</i><div>${pills(s.P)}${pills(s.D)}</div></div>
- <div class="bs"><button data-a="${mine?'cancel':'apply'}" data-n="${s.n}" ${s.status!='open'||!me.team||(!mine&&!left)?'disabled':''}>▶ ${mine?'신청 취소':'신청하기'}<small>진영 잔여 좌석 수: ${left}</small></button>
+ <div class="bs"><button data-a="${mine?'cancel':'apply'}" data-n="${s.n}" ${dis?'disabled':''}>▶ ${mine?'신청 취소':'신청하기'}<small>${!mine&&limitHit&&s.status=='open'?'일일 출전 한도 도달 (2/2)':`진영 잔여 좌석 수: ${left}`}</small></button>
  <button data-a="watch" data-n="${s.n}" ${['live','done'].includes(s.status)?'':'disabled'}>▶ ${play?'입장하기':'관전하기'}<small>${lab[s.status]}</small></button></div></section>`}).join('')}</div></div>`;
  $('#au').onchange=e=>{me.auto=+e.target.value;net.send('auto',{n:me.auto})}}
 function drawHistory(){const w=getWins();
@@ -997,7 +1021,7 @@ const allU=()=>B?B.teams.P.concat(B.teams.D):[],myUnit=()=>allU().find(u=>u.id==
 async function drawUp(){const pf=await net.send('profile');me.xp=pf.xp;me.lv=pf.lv;
  app.innerHTML=`<div class="ap-wrap"><div class="ap up"><h2>스킬 강화</h2><p class="xp">보유 경험치 <b>${pf.xp}</b></p>${Object.keys(SK).map(k=>{const l=pf.lv[k],c=LV[k].c[l],mx=l>=4;
  return`<section class="sl"><div class="hd"><span>${SK[k][0]}</span><span class="tm">Lv.${l}</span></div><div class="pips">${[1,2,3,4].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</div><p>현재: ${desc(k,l)}</p><p>${mx?'최대 단계입니다.':'다음: '+desc(k,l+1)}</p><button data-up="${k}" ${mx||pf.xp<c?'disabled':''}>▶ ${mx?'MAX':'강화하기'}<small>${mx?'':'경험치 '+c+' 소모'}</small></button></section>`}).join('')}
- <p class="nt">전투 종료 시 참가자에게만 지급: 승리 +5 · 패배 +2 · 무승부 +3</p><a class="bk" href="#apply">◀ 전투 신청으로</a></div></div>`}
+ <p class="nt">전투 종료 시 참가자 지급 — 1회차: 승 +5 · 패 +2 · 무 +3 / 2회차: 승 +3 · 패 +1 · 무 +2</p><a class="bk" href="#apply">◀ 전투 신청으로</a></div></div>`}
 async function drawAdmin(){const us=await net.send('users'),w=getWins();
  const prevMsg=$('#adm-msg')?$('#adm-msg').textContent:'';
  app.innerHTML=`<div class="ad-wrap"><div class="ad"><h2>운영 페이지</h2><h3>전투 시간</h3>
