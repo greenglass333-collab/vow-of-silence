@@ -98,19 +98,26 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 #pp{left:209px;top:68px}#dp{left:638px;top:422px}
 .cd{position:relative;overflow:hidden;border:1.5px solid #fff;border-radius:24px;width:150px;height:150px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;background:#000}
 .cd:hover{background:#1a1a1a}
-.cd.tg{background:#fff;color:#000}.cd.on{box-shadow:0 0 0 4px #000,0 0 0 5.5px #fff}.cd.dead{opacity:.35}
+.cd.tg{background:#fff;color:#000}.cd.on{box-shadow:0 0 0 3px #000,0 0 0 7px #fff;transform:translateY(-4px);transition:transform .18s,box-shadow .18s}.cd.dead{opacity:.35}
+.cd-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:4px;width:100%}
+.turn-tag{background:#fff;color:#000;border-radius:99px;padding:4px 8px;font-family:'Pretendard',sans-serif;font-size:10px;font-weight:900;line-height:1;letter-spacing:.04em;flex-shrink:0}
 .cd .cd-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;image-rendering:crisp-edges;z-index:0;pointer-events:none}
 .cd.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 76%);z-index:1;pointer-events:none}
 .cd.has-img.tg::after{background:linear-gradient(to top,rgba(255,255,255,.92) 0%,rgba(255,255,255,.45) 48%,rgba(255,255,255,0) 78%)}
 .cd.has-img.tg{box-shadow:inset 0 0 0 3px #fff}
-.cd.has-img.tg.on{box-shadow:inset 0 0 0 3px #fff,0 0 0 4px #000,0 0 0 5.5px #fff}
+.cd.has-img.tg.on{box-shadow:inset 0 0 0 3px #fff,0 0 0 3px #000,0 0 0 7px #fff}
 .cd span{position:relative;z-index:2;align-self:flex-start;border:1px solid currentColor;border-radius:99px;padding:4px 11px;font-size:11px;font-weight:700;line-height:1;display:inline-flex;align-items:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cd.has-img span{background:rgba(0,0,0,.72);color:#fff;border-color:#fff}
 .cd.has-img.tg span{background:#fff;color:#000;border-color:#000}
 .cd-l{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;min-width:0;width:100%}
 .cd-nm{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:12px;font-weight:800;line-height:1.2;opacity:.92;margin-bottom:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cd b{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:800;font-size:32px;line-height:1;letter-spacing:-.03em;font-stretch:100%;font-variant-numeric:tabular-nums}
-.tl{font:800 34px/1 var(--f);font-stretch:125%;white-space:nowrap}.tl:not(.r){left:209px;top:278px}.tl.r{right:449px;top:378px}
+.tl{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:800;font-size:32px;line-height:1;letter-spacing:-.02em;font-stretch:100%;white-space:nowrap}.tl:not(.r){left:209px;top:278px}.tl.r{right:449px;top:378px}
+.tord{left:209px;top:324px;max-width:954px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tord-lb{font-family:'Pretendard',sans-serif;font-size:11px;font-weight:800;opacity:.65;margin-right:2px}
+.tord-i{border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:4px 11px;font-family:'Pretendard',sans-serif;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+.tord-i.cur{background:#fff;color:#000;border-color:#fff;font-weight:900}
+.tord-i.done{opacity:.32;text-decoration:line-through}
 .lb{left:209px;top:676px;border:1.5px solid #fff;border-radius:99px;padding:0 24px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;line-height:1}
 .tmr{right:437px;top:676px;border:1.5px solid #fff;border-radius:99px;padding:0 16px;height:34px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;transition:background .15s,color .15s}
 .tmr b{font:900 16px/1 var(--f);font-variant-numeric:tabular-nums}
@@ -129,8 +136,9 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .chat header span{font:900 22px/1 var(--f);font-stretch:115%;letter-spacing:-.02em;display:inline-flex;align-items:center}
 .chat header button{color:#fff;font-size:26px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 #msgs{position:static;overflow:auto;flex:1;margin-top:10px;scrollbar-width:none}.chat.fold #msgs{display:none}
-.m{margin:12px 0}.m b{font-size:12px;font-weight:800}.m p{border:1px solid #fff;border-radius:20px;padding:8px 16px;display:inline-block;margin-top:4px;font-size:12px;font-weight:700;line-height:1.4;white-space:pre-wrap;max-width:230px}.m small{font-size:9px;font-weight:700;margin-left:6px;opacity:.75}
-.s{text-align:center;font-size:11px;font-weight:700;margin:12px 0;line-height:1.45;opacity:.85}
+.m{margin:14px 0}.m-hd{display:flex;align-items:baseline;gap:6px}.m b{font-size:12px;font-weight:800}.m small{font-size:10px;font-weight:700;opacity:.65}.m p{border:1px solid #fff;border-radius:18px;padding:9px 15px;display:inline-block;margin-top:5px;font-family:'Pretendard',sans-serif;font-size:12.5px;font-weight:600;line-height:1.58;white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;max-width:100%}
+.s{text-align:center;font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:700;margin:12px 0;line-height:1.6;opacity:.86;white-space:pre-line;word-break:keep-all;overflow-wrap:break-word}
+.s.sep{margin:18px 0 8px;opacity:1;font-weight:800;letter-spacing:.02em}
 /* 운영 */
 .ad-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
 .ad{width:min(860px,95vw);border:2px solid #000;border-radius:28px;padding:30px;display:grid;gap:12px;background:var(--bg)}
@@ -144,12 +152,16 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .sp-cell{display:flex;align-items:center;gap:6px}
 .sp-thumb{width:34px;height:34px;border:1px solid #000;border-radius:8px;background:#000;display:grid;place-items:center;overflow:hidden;flex-shrink:0;color:rgba(224,224,224,.45);font-size:9px}
 .sp-thumb img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
-.sk-adm{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
-.sk-adm-item{border:1px solid #000;border-radius:16px;padding:8px 10px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.35)}
-.sk-adm-meta{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.ad .sk-adm{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:8px;width:100%}
+.sk-adm-item{border:1.5px solid #000;border-radius:16px;padding:10px;display:flex;align-items:center;gap:8px;background:#fff}
+.sk-adm-meta{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
 .sk-adm-meta b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sk-adm-btns{display:flex;gap:4px}
-.sk-adm-btns button{padding:3px 8px;font-size:11px}
+.sk-adm-btns{display:flex;gap:4px;flex-wrap:wrap}
+.sk-adm-btns button{padding:3px 9px;font-size:11px}
+.sk-adm-btns button:disabled{opacity:.3;cursor:default}
+.xp-cell{display:flex;align-items:center;gap:5px}
+.xp-cell b{min-width:24px}
+.ad input.xp-in{width:58px;padding:3px 8px;font-size:12px;text-align:center}
 #adm-msg,#ae{font-size:12px;min-height:16px;font-weight:800}
 /* 확인 모달 (기존 모노크롬 톤 유지) */
 .md-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:99;padding:16px}
@@ -175,11 +187,15 @@ html.light .skill.sel b{background:#fff;color:#000;border-color:#000}
 html.light .skill.sel em{background:#fff;color:#000;border-color:#000}
 html.light .cd.tg:hover{background:#1a1a1a}
 html.light .cd.tg span{background:#fff;color:#000;border-color:#fff}
-html.light .cd.on{box-shadow:0 0 0 4px #fff,0 0 0 5.5px #000}
+html.light .cd.on{box-shadow:0 0 0 3px #fff,0 0 0 7px #000}
+html.light .turn-tag{background:#000;color:#fff}
+html.light .cd.tg .turn-tag{background:#fff;color:#000}
+html.light .tord-i{border-color:rgba(0,0,0,.45);color:#000;background:#fff}
+html.light .tord-i.cur{background:#000;color:#fff;border-color:#000}
 html.light .cd.has-img::after{background:linear-gradient(to top,rgba(255,255,255,.92) 0%,rgba(255,255,255,.42) 46%,rgba(255,255,255,0) 76%)}
 html.light .cd.has-img.tg::after{background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.4) 48%,rgba(0,0,0,0) 78%)}
 html.light .cd.has-img.tg{box-shadow:inset 0 0 0 3px #000}
-html.light .cd.has-img.tg.on{box-shadow:inset 0 0 0 3px #000,0 0 0 4px #fff,0 0 0 5.5px #000}
+html.light .cd.has-img.tg.on{box-shadow:inset 0 0 0 3px #000,0 0 0 3px #fff,0 0 0 7px #000}
 html.light .cd.has-img span{background:#000;color:#fff;border-color:#000}
 html.light .cd.has-img.tg span{background:#fff;color:#000;border-color:#000}
 html.light .score::before{-webkit-text-stroke:1.5px #d4d4d4}
@@ -360,7 +376,7 @@ const isIncBlocked = (u, turn) => !!(u && u.lastInc > 0 && turn <= u.lastInc + 1
 
 function viewBattle(B) {
   const t = x => B.units.filter(u => u.team === x).map(u => ({ id: u.id, name: u.name, hp: u.hp, tags: tg(u), uses: u.uses, lv: u.lv, lastInc: u.lastInc || 0, bot: !!u.bot }));
-  return { n: B.n, turn: B.turn, cur: B.cur || null, turnStart: B.turnStart || Date.now(), teams: { P: t('P'), D: t('D') }, score: B.sc, spec: Object.values(B.spec || {}), log: B.log, over: B.over };
+  return { n: B.n, turn: B.turn, cur: B.cur || null, order: B.order || [], turnIdx: B.i ?? -1, turnStart: B.turnStart || Date.now(), teams: { P: t('P'), D: t('D') }, score: B.sc, spec: Object.values(B.spec || {}), log: B.log, over: B.over };
 }
 
 function startBattle(s, users) {
@@ -379,7 +395,7 @@ function startBattle(s, users) {
 function nextTurn(B) {
   B.turn++;
   if (B.turn === OVERDRIVE_ROUND) {
-    sys(B, `⚡ ${OVERDRIVE_ROUND}라운드 진입 — [전투 격화] 발동! 모든 공격 피해 +30%, 방어·회복 효과 -30%가 적용됩니다.`);
+    sys(B, `${OVERDRIVE_ROUND}라운드 진입 — [전투 격화] 발동\n모든 공격 피해 +30% / 방어·회복 -30%`);
   }
   B.order = shuf(B.units.filter(u => u.hp > 0 && !u.inc).map(u => u.id));
   B.i = -1;
@@ -460,7 +476,7 @@ function applyAct(B, uid, d) {
     }
     const to = k === 'inc' ? '전체' : t.name;
     B.log.push({ k: 'chat', name: u.name, to, text: d.text || '(말없이 지팡이를 든다)', turn: B.turn });
-    sys(B, `${u.name}${j(u.name, '이', '가')} ${SK[k][0]}${j(SK[k][0], '을', '를')} ${to}에게 사용하였습니다. ${msgRes}${od && k !== 'exp' ? '(격화)' : ''}, 특수효과 ${eff.join(', ') || '없음'} 적용.`);
+    sys(B, `${u.name}${j(u.name, '이', '가')} ${to}에게 [${SK[k][0]}] 사용\n${msgRes}${od && k !== 'exp' ? ' (격화)' : ''} · 특수효과: ${eff.join(', ') || '없음'}`);
   }
   advance(B);
   return true;
@@ -505,8 +521,8 @@ function finBattle(B, why) {
   const w = B.sc.P !== B.sc.D ? (B.sc.P > B.sc.D ? 'P' : 'D') : t('P') === t('D') ? '' : t('P') > t('D') ? 'P' : 'D';
   B.over = { w };
   B.cur = null;
-  sys(B, `전투 종료 (${why}). ${w ? (w === 'P' ? '불사조 기사단' : '죽음을 먹는 자') + '의 승리!' : '무승부'}`);
-  sys(B, w ? '경험치 지급: 승리 진영 +5, 패배 진영 +2 (참가자 한정)' : '경험치 지급: 무승부, 참가자 +3');
+  sys(B, `전투 종료 (${why})\n${w ? (w === 'P' ? '불사조 기사단' : '죽음을 먹는 자') + '의 승리!' : '무승부'}`);
+  sys(B, w ? '경험치 지급 (참가자 한정)\n승리 진영 +5 EXP · 패배 진영 +2 EXP' : '경험치 지급 (참가자 한정)\n무승부 +3 EXP');
 }
 
 function finalizeRecord(M, slotNum, B) {
@@ -777,6 +793,24 @@ const net = {
         });
         retMsg = `${u.name}의 진영이 ${d.team === 'P' ? '불사조 기사단' : '죽음을 먹는 자'}으로 변경되었습니다.${removed ? ' (미시작 신청 좌석 자동 정리됨)' : ''}`;
       }
+    } else if (t === 'giveXp') {
+      adm();
+      const delta = parseInt(d.delta, 10);
+      if (!delta || Number.isNaN(delta)) throw new Error('0이 아닌 숫자를 입력해 주세요.');
+      let cnt = 0, label = '';
+      M.users.forEach(u => {
+        if (u.role === 'admin') return;
+        const hit = d.scope === 'all' || (d.scope === 'P' && u.team === 'P') || (d.scope === 'D' && u.team === 'D') || (d.id && u.id === d.id);
+        if (hit) {
+          u.xp = Math.max(0, (u.xp || 0) + delta);
+          cnt++;
+          label = u.name;
+        }
+      });
+      if (!cnt) throw new Error('지급 대상 캐릭터를 찾지 못했습니다.');
+      const sign = delta > 0 ? `+${delta}` : `${delta}`;
+      const who = d.scope === 'all' ? `전체 캐릭터(${cnt}명)` : d.scope === 'P' ? `불사조 기사단(${cnt}명)` : d.scope === 'D' ? `죽음을 먹는 자(${cnt}명)` : label;
+      retMsg = `${who}에게 경험치 ${sign} EXP가 적용되었습니다.`;
     } else if (t === 'resetStats') {
       adm();
       M.users.forEach(u => { if (d.id === 'all' || u.id === d.id) { u.xp = 0; u.lv = ZERO(); } });
@@ -937,6 +971,8 @@ app.onclick=async e=>{if(e.target.closest('[data-theme-toggle]')){applyTheme(!is
  const b=e.target.closest('button[data-a]'),f=e.target.closest('[data-f]');
  if(b){const n=+b.dataset.n,a=b.dataset.a;if(a=='watch')location.hash='#battle/'+n;else net.send(a,{n}).catch(()=>{})}
  const up=e.target.closest('[data-up]');if(up)net.send('upgrade',{skill:up.dataset.up}).then(drawUp).catch(()=>{});
+ if(e.target.dataset.xpAdd){const id=e.target.dataset.xpAdd,inp=document.querySelector(`[data-xp-in="${id}"]`),delta=inp?parseInt(inp.value,10):0;net.send('giveXp',{id,delta}).then(msg=>{if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'경험치 지급에 실패했습니다.'));return}
+ if(e.target.id=='xp-bulk'){const scope=$('#xp-scope').value,delta=parseInt($('#xp-amt').value,10);net.send('giveXp',{scope,delta}).then(msg=>{if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'일괄 지급에 실패했습니다.'));return}
  if(e.target.dataset.r)net.send('resetStats',{id:e.target.dataset.r}).then(drawAdmin);
  if(e.target.dataset.sp){uploadTarget={kind:'char',id:e.target.dataset.sp};$('#sp-file').click();return}
  if(e.target.dataset.spDel){const id=e.target.dataset.spDel;net.send('setSprite',{id,dataUrl:null}).then(()=>admMsg(`도트 이미지가 삭제되었습니다. (${id})`)).catch(()=>admMsg('이미지 삭제에 실패했습니다.'));return}
@@ -968,20 +1004,21 @@ async function drawAdmin(){const us=await net.send('users'),w=getWins();
  ${slots.map(s=>`<div><b>${s.n}타임</b><input type="time" data-t="${s.n}" value="${s.time}"><span data-st="${s.n}">${STL[s.status]}</span><button data-f="${s.n}">봇으로 채우고 즉시 시작</button><button class="sub" data-w="${s.n}">관전</button></div>`).join('')}
  <div id="adm-msg">${esc(prevMsg)}</div>
  <div><button id="sv">시간 저장</button><button class="sub" id="rs">신청 초기화</button><button class="sub" id="gh">전투 내역 보기 (${w.P}승 : ${w.D}승)</button></div>
- <h3>주문 아이콘</h3>
- <div class="sk-adm">${Object.keys(SK).map(k=>{const ic=(sprites._skills||{})[k];return`<div class="sk-adm-item"><div class="sp-thumb">${ic?`<img src="${ic}" alt="${esc(SK[k][0])}">`:'없음'}</div><div class="sk-adm-meta"><b>${esc(SK[k][0])}</b><div class="sk-adm-btns"><button class="sub" data-sk-sp="${k}">${ic?'변경':'등록'}</button>${ic?`<button class="sub" data-sk-sp-del="${k}" aria-label="아이콘 삭제">×</button>`:''}</div></div></div>`}).join('')}</div>
+ <h3>주문 아이콘 관리</h3>
+ <div class="sk-adm">${Object.keys(SK).map(k=>{const ic=(sprites._skills||{})[k];return`<div class="sk-adm-item"><div class="sp-thumb">${ic?`<img src="${ic}" alt="${esc(SK[k][0])}">`:'없음'}</div><div class="sk-adm-meta"><b>${esc(SK[k][0])}</b><div class="sk-adm-btns"><button data-sk-sp="${k}">${ic?'변경':'등록'}</button><button class="sub" data-sk-sp-del="${k}" ${ic?'':'disabled'}>삭제</button></div></div></div>`}).join('')}</div>
  <h3>계정 관리</h3>
  <div><input id="ni" placeholder="아이디"><input id="np" placeholder="비밀번호"><input id="nn" placeholder="캐릭터 이름"><select id="nt"><option value="P">불사조 기사단</option><option value="D">죽음을 먹는 자</option></select><button id="na">추가</button></div><small id="ae"></small>
- <div class="tbl-wrap"><table><tr><th>도트</th><th>아이디</th><th>캐릭터</th><th>진영</th><th>경험치</th><th>스킬 단계</th><th></th></tr>${us.filter(u=>u.role!='admin').map(u=>{const img=sprites[u.id];return`<tr><td><div class="sp-cell"><div class="sp-thumb">${img?`<img src="${img}" alt="${esc(u.name)}">`:'없음'}</div><button class="sub" data-sp="${esc(u.id)}">${img?'변경':'등록'}</button>${img?`<button class="sub" data-sp-del="${esc(u.id)}" aria-label="도트 삭제">×</button>`:''}</div></td><td>${esc(u.id)}</td><td>${esc(u.name)}</td><td><select data-team="${esc(u.id)}"><option value="P" ${u.team=='P'?'selected':''}>불사조</option><option value="D" ${u.team=='D'?'selected':''}>죽음</option></select></td><td>${u.xp}</td><td>${Object.values(u.lv).join('/')}</td><td><button class="sub" data-r="${esc(u.id)}">초기화</button> <button data-d="${esc(u.id)}">삭제</button></td></tr>`}).join('')}</table></div>
+ <div><b>경험치 일괄 지급</b><select id="xp-scope"><option value="all">전체 유저</option><option value="P">불사조 기사단</option><option value="D">죽음을 먹는 자</option></select><input id="xp-amt" class="xp-in" type="number" value="5" min="-999" max="999"><button id="xp-bulk">일괄 적용</button><small>(음수 입력 시 차감, 최소 0 유지)</small></div>
+ <div class="tbl-wrap"><table><tr><th>도트</th><th>아이디</th><th>캐릭터</th><th>진영</th><th>경험치 (임의 지급)</th><th>스킬 단계</th><th></th></tr>${us.filter(u=>u.role!='admin').map(u=>{const img=sprites[u.id];return`<tr><td><div class="sp-cell"><div class="sp-thumb">${img?`<img src="${img}" alt="${esc(u.name)}">`:'없음'}</div><button class="sub" data-sp="${esc(u.id)}">${img?'변경':'등록'}</button>${img?`<button class="sub" data-sp-del="${esc(u.id)}" aria-label="도트 삭제">×</button>`:''}</div></td><td>${esc(u.id)}</td><td>${esc(u.name)}</td><td><select data-team="${esc(u.id)}"><option value="P" ${u.team=='P'?'selected':''}>불사조</option><option value="D" ${u.team=='D'?'selected':''}>죽음</option></select></td><td><div class="xp-cell"><b>${u.xp}</b><input type="number" class="xp-in" data-xp-in="${esc(u.id)}" value="5" min="-999" max="999"><button class="sub" data-xp-add="${esc(u.id)}">적용</button></div></td><td>${Object.values(u.lv).join('/')}</td><td><button class="sub" data-r="${esc(u.id)}">초기화</button> <button data-d="${esc(u.id)}">삭제</button></td></tr>`}).join('')}</table></div>
  <small>스킬 단계 순서: 스투페파이/인센디오/프로테고/치유/엑스펠리아무스. 진영 변경 시 기존 경험치·스킬·과거 전적은 유지되며, 진행 중인 전투에 참여 중인 캐릭터는 변경할 수 없습니다.</small>
  <small>도트 이미지: PNG/WebP/GIF (원본 최대 2MB, 128×128px 초과 시 픽셀 선명도를 유지해 자동 리사이징 · 최종 100KB 이하 별도 노드 저장)</small>
  <div><button id="ra">전체 스탯 초기화</button><button id="rh">전투 내역·승수 초기화</button><button class="sub" data-theme-toggle>${isLight?'☾ 다크 모드':'☀ 라이트 모드'}</button><button class="sub" id="lo">로그아웃</button></div></div></div>`}
 function buildBattle(){
  app.innerHTML=`<div class="vp"><div class="bt"><a class="home" href="${me.role=='admin'?'#admin':'#apply'}">◀HOME</a>
  <button class="th-btn" data-theme-toggle>${isLight?'☾ DARK':'☀ LIGHT'}</button>
- <div class="od" id="od">⚡ 전투 격화 · 공격 +30% · 방어/회복 -30%</div>
+ <div class="od" id="od">전투 격화 · 공격 +30% · 방어/회복 -30%</div>
  <div class="sk">${Object.entries(SK).map(([k,v])=>`<div class="skill" data-k="${k}" data-tip="${v[2]}"><b>${v[0]}</b><div><em></em></div></div>`).join('')}</div>
- <div class="pn" id="pp"></div><h3 class="tl">Order Of The Phoenix</h3><h3 class="tl r">Death Eater</h3><div class="pn" id="dp"></div>
+ <div class="pn" id="pp"></div><h3 class="tl">Order Of The Phoenix</h3><div class="tord" id="tord"></div><h3 class="tl r">Death Eater</h3><div class="pn" id="dp"></div>
  <div class="lb" id="lb">사용 주문 이름</div><div class="tmr dim" id="tmr"><span>TIME</span><b>01:00</b></div><textarea id="tx" placeholder="이곳에 지문을 입력합니다."></textarea>
  <div class="score"><div>PHOENIX<b id="sp">0</b></div><div>DEATH<b id="sd">0</b></div></div><div class="spec" id="spec"></div>
  <div class="chat"><header><span id="clk"></span><button id="fold" aria-label="채팅 접기">▼</button></header><div id="msgs"></div></div></div></div>`;
@@ -995,8 +1032,13 @@ function flash(t){const l=$('#lb');if(l)l.textContent=t;setTimeout(upd,1600)}
 function upd(){try{upd0()}catch(e){const m=$('#msgs');if(m)m.textContent='화면 오류: '+e.message}}
 function upd0(){if(!B||!$('#pp'))return;const mt=myUnit(),mine=mt&&B.cur==mt.id;
  if(sel.k=='inc'&&mt&&isIncBlocked(mt,B.turn))sel.k=null;
- const unit=u=>{const img=sprites[u.id];return`<div class="cd ${img?'has-img':''} ${u.hp<=0?'dead':''} ${B.cur==u.id?'on':''} ${sel.t==u.id?'tg':''}" data-u="${u.id}">${img?`<img class="cd-bg" src="${img}" alt="${esc(u.name)}">`:''}<span>${u.tags.join(' · ')||'정상'}</span><div class="cd-l"><div class="cd-nm">${esc(u.name)}</div><b>${u.hp}</b></div></div>`};
+ const unit=u=>{const img=sprites[u.id],isCur=!B.over&&B.cur==u.id;return`<div class="cd ${img?'has-img':''} ${u.hp<=0?'dead':''} ${isCur?'on':''} ${sel.t==u.id?'tg':''}" data-u="${u.id}">${img?`<img class="cd-bg" src="${img}" alt="${esc(u.name)}">`:''}<div class="cd-top"><span>${u.tags.join(' · ')||'정상'}</span>${isCur?'<em class="turn-tag">TURN</em>':''}</div><div class="cd-l"><div class="cd-nm">${esc(u.name)}</div><b>${u.hp}</b></div></div>`};
  $('#pp').innerHTML=B.teams.P.map(unit).join('');$('#dp').innerHTML=B.teams.D.map(unit).join('');
+ const tordEl=$('#tord');
+ if(tordEl){
+  const usAll=allU(), ord=B.order||[];
+  tordEl.innerHTML=!B.over&&ord.length?'<span class="tord-lb">턴 순서</span>'+ord.map((id,idx)=>{const u=usAll.find(x=>x.id==id);const nm=u?u.name:id;const cls=idx===B.turnIdx?'cur':idx<B.turnIdx?'done':'';return`<span class="tord-i ${cls}">${idx===B.turnIdx?'▶ ':''}${idx+1}. ${esc(nm)}</span>`}).join(''):'';
+ }
  const odEl=$('#od');if(odEl)odEl.classList.toggle('on',B.turn>=OVERDRIVE_ROUND&&!B.over);
  const skIcons=sprites._skills||{};
  document.querySelectorAll('.skill').forEach(s=>{const k=s.dataset.k,n=mt?mt.uses[k]:0,cool=k=='inc'&&mt&&isIncBlocked(mt,B.turn);
@@ -1018,7 +1060,7 @@ function upd0(){if(!B||!$('#pp'))return;const mt=myUnit(),mine=mt&&B.cur==mt.id;
  $('#lb').textContent=sel.k?SK[sel.k][0]:'사용 주문 이름';
  $('#tx').placeholder=!mt?'관전 중입니다.':B.over?'전투가 종료되었습니다.':mine?'내 차례입니다. 지문을 입력하고 Enter를 누르세요.':(c?c.name+'의 차례입니다.':'');
  const box=$('#msgs'),stick=box.scrollTop+box.clientHeight>=box.scrollHeight-40;
- box.innerHTML=B.log.map(l=>l.k=='sys'?`<div class="s">${esc(l.text)}</div>`:`<div class="m"><b>${esc(l.name)}${l.to?' ▸ '+esc(l.to):''}</b><br><p>${esc(l.text)}</p><small>${l.turn}번째 턴</small></div>`).join('');
+ box.innerHTML=B.log.map(l=>l.k=='sys'?`<div class="s ${l.text.startsWith('—')?'sep':''}">${esc(l.text)}</div>`:`<div class="m"><div class="m-hd"><b>${esc(l.name)}${l.to?' ▸ '+esc(l.to):''}</b><small>${l.turn}턴</small></div><p>${esc(l.text)}</p></div>`).join('');
  if(stick)box.scrollTop=box.scrollHeight;
  updTimer()}
 function updTimer(){
