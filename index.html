@@ -141,7 +141,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .s.sep{margin:18px 0 8px;opacity:1;font-weight:800;letter-spacing:.02em}
 /* 운영 */
 .ad-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
-.ad{width:min(860px,95vw);border:2px solid #000;border-radius:28px;padding:30px;display:grid;gap:12px;background:var(--bg)}
+.ad{width:min(980px,96vw);border:2px solid #000;border-radius:28px;padding:30px;display:grid;gap:12px;background:var(--bg)}
 .ad>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ad h3{margin-top:8px;font-weight:800}
 .ad input,.ad button,.ad select{border:1px solid #000;border-radius:99px;padding:6px 14px;background:transparent;font-weight:700}.ad input{width:130px}
 .ad button{background:#000;color:var(--bg);transition:opacity .15s}.ad button:hover{opacity:.8}
@@ -162,6 +162,8 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .xp-cell{display:flex;align-items:center;gap:5px}
 .xp-cell b{min-width:24px}
 .ad input.xp-in{width:58px;padding:3px 8px;font-size:12px;text-align:center}
+.pw-cell{display:flex;align-items:center;gap:5px}
+.ad input.pw-in{width:105px;padding:3px 9px;font-size:12px}
 #adm-msg,#ae{font-size:12px;min-height:16px;font-weight:800}
 /* 확인 모달 (기존 모노크롬 톤 유지) */
 .md-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:99;padding:16px}
@@ -742,7 +744,7 @@ const net = {
       const u = cache.users.find(x => x.id === myUser.id) || myUser;
       return { xp: u.xp || 0, lv: Object.assign(ZERO(), u.lv || {}) };
     }
-    if (t === 'users') { adm(); return cache.users.map(u => ({ id: u.id, name: u.name, team: u.team, role: u.role, xp: u.xp || 0, lv: Object.assign(ZERO(), u.lv || {}) })); }
+    if (t === 'users') { adm(); return cache.users.map(u => ({ id: u.id, pw: u.pw ?? '', name: u.name, team: u.team, role: u.role, xp: u.xp || 0, lv: Object.assign(ZERO(), u.lv || {}) })); }
     if (t === 'setSprite') {
       adm();
       if (!d.id) throw 0;
@@ -815,6 +817,14 @@ const net = {
         });
         retMsg = `${u.name}의 진영이 ${d.team === 'P' ? '불사조 기사단' : '죽음을 먹는 자'}으로 변경되었습니다.${removed ? ' (미시작 신청 좌석 자동 정리됨)' : ''}`;
       }
+    } else if (t === 'setPw') {
+      adm();
+      const pw = String(d.pw ?? '').trim();
+      if (!pw) throw new Error('비밀번호를 입력해 주세요.');
+      const u = M.users.find(x => x.id === d.id);
+      if (!u) throw new Error('계정을 찾지 못했습니다.');
+      u.pw = pw;
+      retMsg = `${u.name}(${u.id})의 비밀번호가 변경되었습니다.`;
     } else if (t === 'giveXp') {
       adm();
       const delta = parseInt(d.delta, 10);
@@ -995,6 +1005,7 @@ app.onclick=async e=>{if(e.target.closest('[data-theme-toggle]')){applyTheme(!is
  const b=e.target.closest('button[data-a]'),f=e.target.closest('[data-f]');
  if(b){const n=+b.dataset.n,a=b.dataset.a;if(a=='watch')location.hash='#battle/'+n;else net.send(a,{n}).catch(()=>{})}
  const up=e.target.closest('[data-up]');if(up)net.send('upgrade',{skill:up.dataset.up}).then(drawUp).catch(()=>{});
+ if(e.target.dataset.pwSave){const id=e.target.dataset.pwSave,inp=document.querySelector(`[data-pw-in="${id}"]`),pw=inp?inp.value.trim():'';net.send('setPw',{id,pw}).then(msg=>{if(me&&id===me.id&&safeGet('vos_auth'))safeSet('vos_auth',JSON.stringify({id,pw}));if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'비밀번호 변경에 실패했습니다.'));return}
  if(e.target.dataset.xpAdd){const id=e.target.dataset.xpAdd,inp=document.querySelector(`[data-xp-in="${id}"]`),delta=inp?parseInt(inp.value,10):0;net.send('giveXp',{id,delta}).then(msg=>{if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'경험치 지급에 실패했습니다.'));return}
  if(e.target.id=='xp-bulk'){const scope=$('#xp-scope').value,delta=parseInt($('#xp-amt').value,10);net.send('giveXp',{scope,delta}).then(msg=>{if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'일괄 지급에 실패했습니다.'));return}
  if(e.target.dataset.r)net.send('resetStats',{id:e.target.dataset.r}).then(drawAdmin);
@@ -1033,7 +1044,8 @@ async function drawAdmin(){const us=await net.send('users'),w=getWins();
  <h3>계정 관리</h3>
  <div><input id="ni" placeholder="아이디"><input id="np" placeholder="비밀번호"><input id="nn" placeholder="캐릭터 이름"><select id="nt"><option value="P">불사조 기사단</option><option value="D">죽음을 먹는 자</option></select><button id="na">추가</button></div><small id="ae"></small>
  <div><b>경험치 일괄 지급</b><select id="xp-scope"><option value="all">전체 유저</option><option value="P">불사조 기사단</option><option value="D">죽음을 먹는 자</option></select><input id="xp-amt" class="xp-in" type="number" value="5" min="-999" max="999"><button id="xp-bulk">일괄 적용</button><small>(음수 입력 시 차감, 최소 0 유지)</small></div>
- <div class="tbl-wrap"><table><tr><th>도트</th><th>아이디</th><th>캐릭터</th><th>진영</th><th>경험치 (임의 지급)</th><th>스킬 단계</th><th></th></tr>${us.filter(u=>u.role!='admin').map(u=>{const img=sprites[u.id];return`<tr><td><div class="sp-cell"><div class="sp-thumb">${img?`<img src="${img}" alt="${esc(u.name)}">`:'없음'}</div><button class="sub" data-sp="${esc(u.id)}">${img?'변경':'등록'}</button>${img?`<button class="sub" data-sp-del="${esc(u.id)}" aria-label="도트 삭제">×</button>`:''}</div></td><td>${esc(u.id)}</td><td>${esc(u.name)}</td><td><select data-team="${esc(u.id)}"><option value="P" ${u.team=='P'?'selected':''}>불사조</option><option value="D" ${u.team=='D'?'selected':''}>죽음</option></select></td><td><div class="xp-cell"><b>${u.xp}</b><input type="number" class="xp-in" data-xp-in="${esc(u.id)}" value="5" min="-999" max="999"><button class="sub" data-xp-add="${esc(u.id)}">적용</button></div></td><td>${Object.values(u.lv).join('/')}</td><td><button class="sub" data-r="${esc(u.id)}">초기화</button> <button data-d="${esc(u.id)}">삭제</button></td></tr>`}).join('')}</table></div>
+ <div class="tbl-wrap"><table><tr><th>도트</th><th>아이디</th><th>비밀번호</th><th>캐릭터</th><th>진영</th><th>경험치 (임의 지급)</th><th>스킬 단계</th><th></th></tr>${us.filter(u=>u.role!='admin').map(u=>{const img=sprites[u.id];return`<tr><td><div class="sp-cell"><div class="sp-thumb">${img?`<img src="${img}" alt="${esc(u.name)}">`:'없음'}</div><button class="sub" data-sp="${esc(u.id)}">${img?'변경':'등록'}</button>${img?`<button class="sub" data-sp-del="${esc(u.id)}" aria-label="도트 삭제">×</button>`:''}</div></td><td>${esc(u.id)}</td><td><div class="pw-cell"><input type="text" class="pw-in" data-pw-in="${esc(u.id)}" value="${esc(u.pw)}"><button class="sub" data-pw-save="${esc(u.id)}">변경</button></div></td><td>${esc(u.name)}</td><td><select data-team="${esc(u.id)}"><option value="P" ${u.team=='P'?'selected':''}>불사조</option><option value="D" ${u.team=='D'?'selected':''}>죽음</option></select></td><td><div class="xp-cell"><b>${u.xp}</b><input type="number" class="xp-in" data-xp-in="${esc(u.id)}" value="5" min="-999" max="999"><button class="sub" data-xp-add="${esc(u.id)}">적용</button></div></td><td>${Object.values(u.lv).join('/')}</td><td><button class="sub" data-r="${esc(u.id)}">초기화</button> <button data-d="${esc(u.id)}">삭제</button></td></tr>`}).join('')}</table></div>
+ ${(()=>{const au=us.find(u=>u.role=='admin');return au?`<div><b>관리자 비밀번호 (${esc(au.id)})</b><input type="text" class="pw-in" data-pw-in="${esc(au.id)}" value="${esc(au.pw)}"><button class="sub" data-pw-save="${esc(au.id)}">변경</button></div>`:''})()}
  <small>스킬 단계 순서: 스투페파이/인센디오/프로테고/치유/엑스펠리아무스. 진영 변경 시 기존 경험치·스킬·과거 전적은 유지되며, 진행 중인 전투에 참여 중인 캐릭터는 변경할 수 없습니다.</small>
  <small>도트 이미지: PNG/WebP/GIF (원본 최대 2MB, 128×128px 초과 시 픽셀 선명도를 유지해 자동 리사이징 · 최종 100KB 이하 별도 노드 저장)</small>
  <div><button id="ra">전체 스탯 초기화</button><button id="rh">전투 내역·승수 초기화</button><button class="sub" data-theme-toggle>${isLight?'☾ 다크 모드':'☀ 라이트 모드'}</button><button class="sub" id="lo">로그아웃</button></div></div></div>`}
