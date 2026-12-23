@@ -15,7 +15,9 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 #u{left:27%;top:calc(50% - 2.35vw)}#p{left:50%;top:calc(50% + .3vw)}
 .lg .keep{position:absolute;top:58%;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;user-select:none}
 .lg .keep input{width:15px;height:15px;accent-color:#000;cursor:pointer}
-.lg small{position:absolute;top:63%;font-size:13px;font-weight:700}
+.lg .lg-btn{position:absolute;top:62.5%;border:1.5px solid #000;border-radius:99px;padding:7px 28px;background:#000;color:var(--bg);font-size:12px;font-weight:800;letter-spacing:.06em;transition:opacity .15s}
+.lg .lg-btn:hover{opacity:.82}
+.lg small{position:absolute;top:69%;font-size:13px;font-weight:700;text-align:center;max-width:90vw;padding:0 12px}
 /* 신청 & 스킬 강화 & 전투 내역 (1920x1080 정중앙 배치) */
 .ap-wrap{min-height:100vh;width:100%;display:grid;place-items:center;padding:32px 16px}
 .ap{width:min(680px,94vw);background:#000;color:var(--bg);border-radius:52px;padding:40px 42px 44px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
@@ -123,8 +125,13 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .tmr b{font:900 16px/1 var(--f);font-variant-numeric:tabular-nums}
 .tmr.urg{background:#fff;color:#000}
 .tmr.dim{opacity:.45}
-#tx{left:209px;top:720px;width:954px;height:112px;border:1.5px solid #fff;border-radius:36px;background:transparent;color:#fff;caret-color:#fff;resize:none;padding:18px 30px;font-size:15px;font-weight:700;line-height:1.5;outline-offset:4px}
+.tx-wrap{left:209px;top:720px;width:954px;height:112px;display:flex;gap:10px;align-items:stretch}
+#tx{flex:1;min-width:0;height:100%;border:1.5px solid #fff;border-radius:36px;background:transparent;color:#fff;caret-color:#fff;resize:none;padding:18px 28px;font-size:15px;font-weight:700;line-height:1.5;outline-offset:4px}
 #tx::placeholder{color:#777}
+.send-btn{width:108px;flex-shrink:0;border:1.5px solid #fff;border-radius:36px;background:#fff;color:#000;font-family:'Pretendard',sans-serif;font-size:15px;font-weight:900;transition:opacity .15s,background .15s,color .15s}
+.send-btn:hover:not(:disabled){opacity:.85}
+.send-btn:disabled{opacity:.35;cursor:default}
+.sk-tip-mob{display:none}
 .score{left:1189px;top:39px;width:371px;height:161px;border:1.5px solid #fff;border-radius:48px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:14px}
 .score::before{content:"SCORE";position:absolute;left:0;right:0;text-align:center;font:900 130px/1 var(--f);font-stretch:125%;color:transparent;-webkit-text-stroke:1.5px #555;letter-spacing:-.04em}
 .score div{position:relative;background:#000;border:1.5px solid #fff;border-radius:12px;width:130px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 28px/1 var(--f);font-stretch:62%;text-align:center}
@@ -132,9 +139,12 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .spec{left:1189px;top:222px;width:371px;height:133px;border:1.5px solid #fff;border-radius:40px;padding:16px 20px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;overflow:auto;scrollbar-width:none}
 .spec span{border:1px solid #fff;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:700;line-height:1;display:inline-flex;align-items:center}
 .chat{left:1189px;top:378px;width:371px;height:485px;border:1.5px solid #fff;border-radius:60px;padding:28px 30px;display:flex;flex-direction:column}
-.chat header{display:flex;justify-content:space-between;align-items:center;position:static}
-.chat header span{font:900 22px/1 var(--f);font-stretch:115%;letter-spacing:-.02em;display:inline-flex;align-items:center}
-.chat header button{color:#fff;font-size:26px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.chat header{display:flex;justify-content:space-between;align-items:center;gap:8px;position:static}
+.chat header span{font:900 20px/1 var(--f);font-stretch:115%;letter-spacing:-.02em;display:inline-flex;align-items:center;min-width:0;white-space:nowrap}
+.chat-acts{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.chat header .log-btn{border:1px solid rgba(255,255,255,.75);border-radius:99px;padding:4px 9px;font-family:'Pretendard',sans-serif;font-size:11px;font-weight:800;line-height:1;color:#fff;transition:background .15s,color .15s}
+.chat header .log-btn:hover{background:#fff;color:#000}
+.chat header #fold{color:#fff;font-size:22px;line-height:1;padding:0 2px;display:inline-flex;align-items:center;justify-content:center}
 #msgs{position:static;overflow:auto;flex:1;margin-top:10px;scrollbar-width:none}.chat.fold #msgs{display:none}
 .m{margin:14px 0}.m-hd{display:flex;align-items:baseline;gap:6px}.m b{font-size:12px;font-weight:800}.m small{font-size:10px;font-weight:700;opacity:.65}.m p{border:1px solid #fff;border-radius:18px;padding:9px 15px;display:inline-block;margin-top:5px;font-family:'Pretendard',sans-serif;font-size:12.5px;font-weight:600;line-height:1.58;white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;max-width:100%}
 .s{text-align:center;font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:700;margin:12px 0;line-height:1.6;opacity:.86;white-space:pre-line;word-break:keep-all;overflow-wrap:break-word}
@@ -203,7 +213,11 @@ html.light .cd.has-img.tg span{background:#fff;color:#000;border-color:#000}
 html.light .score::before{-webkit-text-stroke:1.5px #d4d4d4}
 html.light #tx{caret-color:#000}
 html.light #tx::placeholder{color:#777}
-html.light .chat header button{color:#000}
+html.light .chat header #fold{color:#000}
+html.light .chat header .log-btn{border-color:#000;color:#000;background:#fff}
+html.light .chat header .log-btn:hover{background:#000;color:#fff}
+html.light .send-btn{background:#000;color:#fff;border-color:#000}
+html.light .sk-tip-mob{border-color:#000;color:#000;background:#fff}
 html.light .ap{background:#f5f5f5;color:#000;border:2px solid #000;box-shadow:0 16px 40px rgba(0,0,0,.08)}
 html.light .win-bar span,html.light .au-bar a,html.light .au select,html.light .ap-lo,html.light .sl,html.light .pl,html.light .scb,html.light .bs button,html.light .pips i,html.light .up button,html.light .hs-box,html.light .hs-win.draw{border-color:#000;color:#000}
 html.light .au select{background:#f5f5f5}
@@ -213,12 +227,92 @@ html.light .bk{color:#000}
 html.light .md{background:#f5f5f5;color:#000;border-color:#000}
 html.light .md button{border-color:#000;color:#000}
 html.light .md button.ok{background:#000;color:#f5f5f5}
+/* 모바일 · 태블릿 반응형 */
+@media (max-width: 768px){
+ .lg{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px 16px;min-height:100vh;height:auto}
+ .lg h1{font-size:clamp(30px,9.8vw,56px);margin-bottom:14px}
+ .lg input[type="text"],.lg input[type="password"]{position:static;width:min(320px,86vw);height:46px;font-size:16px;font-stretch:100%}
+ .lg .keep{position:static;margin-top:4px;font-size:13px}
+ .lg .lg-btn{position:static;width:min(320px,86vw);height:46px;font-size:14px;margin-top:4px}
+ .lg small{position:static;margin-top:4px}
+ .ap-wrap{padding:16px 10px}
+ .ap{width:100%;border-radius:28px;padding:24px 16px 28px}
+ .ap h2{font-size:24px}
+ .win-bar{flex-wrap:wrap;gap:6px;font-size:11px}
+ .win-bar span{padding:4px 10px}
+ .au-bar{gap:6px;margin-bottom:16px}
+ .au-bar a,.ap-lo{padding:6px 11px;font-size:11px}
+ .au{font-size:11px}
+ .sl{border-radius:22px;padding:14px;grid-template-columns:1fr;gap:10px}
+ .hd{font-size:18px;flex-wrap:wrap}
+ .tm{font-size:14px;padding:4px 12px}
+ .scb{grid-column:1;grid-row:auto;flex-direction:row;justify-content:space-between;padding:8px 14px;border-radius:14px;min-width:0}
+ .scb .nums{margin:0;gap:10px}
+ .scb b{font-size:24px}
+ .scb small{display:none}
+ .nm{grid-template-columns:1fr;gap:6px}
+ .nm>div{gap:5px}
+ .pl{font-size:11px;padding:6px 4px}
+ .bs{grid-column:1;grid-template-columns:1fr;gap:8px}
+ .bs button{padding:11px 14px;font-size:12px}
+ .hs-sum{gap:8px}
+ .hs-box{padding:12px;border-radius:18px}
+ .hs-box b{font-size:26px}
+ .hs-row{grid-template-columns:1fr;gap:2px}
+ .ad-wrap{padding:12px 8px}
+ .ad{width:100%;border-radius:20px;padding:18px 14px}
+ .ad input{width:110px}
+}
+@media (max-width: 900px){
+ .vp{position:static;inset:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden;padding:12px 10px 28px}
+ .bt{position:static;left:auto;top:auto;width:100%;max-width:580px;height:auto;transform:none!important;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+ .bt>*{position:static;left:auto;top:auto;right:auto;bottom:auto}
+ .home{order:1;grid-column:1;justify-self:start;font-size:14px;height:32px;padding:0 13px}
+ .th-btn{order:2;grid-column:2;justify-self:end;height:32px;font-size:11px}
+ .score{order:3;grid-column:1/3;width:100%;height:auto;border-radius:20px;padding:10px 14px;gap:10px}
+ .score::before{display:none}
+ .score div{flex:1;width:auto;height:auto;padding:8px 10px;flex-direction:row;justify-content:space-between;font-size:13px;font-stretch:100%;border-radius:12px}
+ .score div b{font-size:26px;margin-top:0}
+ .od{order:4;grid-column:1/3;width:100%;height:auto;padding:7px 12px;justify-content:center;font-size:11.5px;white-space:normal;text-align:center}
+ .tord{order:5;grid-column:1/3;max-width:none;width:100%;gap:5px}
+ .tord-i{font-size:11px;padding:4px 9px}
+ .tl:not(.r){order:6;grid-column:1/3;font-size:18px;margin-top:2px}
+ #pp{order:7;grid-column:1/3}
+ .tl.r{order:8;grid-column:1/3;font-size:18px;margin-top:2px;text-align:left}
+ #dp{order:9;grid-column:1/3}
+ .pn{width:100%;height:auto;border-radius:22px;padding:10px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .cd{width:100%;height:auto;aspect-ratio:1/1.05;min-height:102px;padding:8px;border-radius:16px}
+ .cd span{font-size:9.5px;padding:3px 6px}
+ .turn-tag{font-size:8.5px;padding:3px 5px}
+ .cd-nm{font-size:11px}
+ .cd b{font-size:22px}
+ .sk{order:10;grid-column:1/3;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+ .skill{height:auto}
+ .skill b{position:static;display:block;width:100%;height:auto;padding:3px 4px;font-size:9.5px;text-align:center;border-bottom:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .skill div{height:60px}
+ .skill .sk-ic{padding:4px}
+ .skill em{width:24px;height:24px;font-size:13px}
+ .skill.cool em{font-size:9.5px}
+ .skill:hover::after{display:none}
+ .sk-tip-mob{order:11;grid-column:1/3;display:none;border:1px solid #fff;border-radius:14px;padding:8px 12px;font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:700;line-height:1.45}
+ .sk-tip-mob.on{display:block}
+ .lb{order:12;grid-column:1;justify-self:start;max-width:100%;height:32px;padding:0 14px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tmr{order:13;grid-column:2;justify-self:end;height:32px;padding:0 12px;font-size:11.5px;gap:6px}
+ .tmr b{font-size:14px}
+ .tx-wrap{order:14;grid-column:1/3;width:100%;height:auto;gap:8px}
+ #tx{height:76px;border-radius:20px;padding:12px 14px;font-size:16px;line-height:1.4}
+ .send-btn{width:76px;border-radius:20px;font-size:14px}
+ .chat{order:15;grid-column:1/3;width:100%;height:340px;border-radius:26px;padding:16px 16px 18px}
+ .chat.fold{height:auto}
+ .chat header span{font-size:15px}
+ .spec{order:16;grid-column:1/3;width:100%;height:auto;min-height:46px;max-height:96px;border-radius:20px;padding:10px 14px}
+}
 </style></head><body><div id="app"></div>
 <input id="sp-file" type="file" accept="image/png,image/webp,image/gif" style="display:none">
 <div class="md-bg" id="md-bg"><div class="md"><p id="md-tx"></p><div class="md-bs"><button id="md-no">취소</button><button class="ok" id="md-ok">확인</button></div></div></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getDatabase, ref, onValue, get, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+import { getDatabase, ref, onValue, get, set, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBCG8EOJQVe2TeJLIfCWQqHnuLcMqsgEPU",
@@ -287,6 +381,9 @@ const kstNow = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'As
 const safeGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const safeDel = k => { try { localStorage.removeItem(k); } catch {} };
+const safeSSGet = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
+const safeSSSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
+const safeSSDel = k => { try { sessionStorage.removeItem(k); } catch {} };
 
 let cache = null, sprites = {}, myUser = null, watchSlot = 0, busy = false;
 
@@ -568,16 +665,53 @@ function finalizeRecord(M, slotNum, B) {
   B.xpGiven = true;
 }
 
-async function saveBattle(slotNum, b) {
-  if (b.over && !b.xpGiven) {
-    const snap = await get(gameRef);
-    const M = norm(snap.val());
-    M.S[slotNum - 1].B = b;
-    finalizeRecord(M, slotNum, M.S[slotNum - 1].B);
-    await set(gameRef, M);
-  } else {
-    await set(ref(db, `vow_of_silence_game/S/${slotNum - 1}/B`), b);
+async function txGame(mutator) {
+  let txErr = null, txRet = 1;
+  const res = await runTransaction(gameRef, raw => {
+    txErr = null;
+    txRet = 1;
+    const M = norm(raw);
+    try {
+      const r = mutator(M);
+      if (r === false) return undefined;
+      if (r !== undefined) txRet = r;
+      return M;
+    } catch (e) {
+      txErr = e;
+      return undefined;
+    }
+  });
+  if (txErr) throw txErr;
+  if (!res.committed) return { committed: false, M: cache, ret: txRet };
+  const M = norm(res.snapshot.val());
+  cache = M;
+  return { committed: true, M, ret: txRet };
+}
+
+async function txActBattle(slotNum, uid, actData, checkTimeoutLimit) {
+  const bRef = ref(db, `vow_of_silence_game/S/${slotNum - 1}/B`);
+  let acted = false, endedNeedXp = false;
+  const res = await runTransaction(bRef, raw => {
+    acted = false;
+    endedNeedXp = false;
+    if (raw === null) return null;
+    const b = normB(raw, slotNum);
+    if (!b || b.over || b.cur !== uid) return undefined;
+    if (checkTimeoutLimit && Date.now() - (b.turnStart || 0) < checkTimeoutLimit) return undefined;
+    if (!applyAct(b, uid, actData)) return undefined;
+    acted = true;
+    endedNeedXp = !!(b.over && !b.xpGiven);
+    return b;
+  });
+  if (!res.committed || !acted) return false;
+  if (endedNeedXp) {
+    await txGame(M => {
+      const sl = M.S[slotNum - 1];
+      if (!sl || !sl.B || !sl.B.over || sl.B.xpGiven) return false;
+      finalizeRecord(M, slotNum, sl.B);
+    });
   }
+  return true;
 }
 
 /* 도트 이미지 최적화 (선명한 픽셀 유지 + DB 부하 방지) */
@@ -669,7 +803,7 @@ onValue(spritesRef, snap => {
   console.warn('Firebase spritesRef error:', err);
 });
 
-/* 턴 자동 진행 감시 (봇 1.2초 / 유저 미응답 1분 자동 패스) */
+/* 턴 자동 진행 감시 (봇 1.2초 / 유저 미응답 1분 자동 패스 · 트랜잭션 충돌 방지) */
 setInterval(async () => {
   if (!cache || !myUser || !watchSlot || busy) return;
   const s = cache.S[watchSlot - 1];
@@ -681,20 +815,14 @@ setInterval(async () => {
   if (elapsed < limit) return;
   busy = true;
   try {
-    const bRef = ref(db, `vow_of_silence_game/S/${watchSlot - 1}/B`);
-    const snap = await get(bRef);
-    if (snap.exists()) {
-      const b = normB(snap.val(), watchSlot);
-      if (b && b.cur === curU.id && !b.over && Date.now() - (b.turnStart || 0) >= limit) {
-        if (applyAct(b, curU.id, {})) await saveBattle(watchSlot, b);
-      }
-    }
+    await txActBattle(watchSlot, curU.id, {}, limit);
   } catch (e) { console.error(e); }
   busy = false;
 }, 1200);
 
+let schedBusy = false;
 setInterval(async () => {
-  if (!cache) return;
+  if (!cache || schedBusy) return;
   const now = kstNow(), today = kstDay();
   let need = cache.day !== today;
   cache.S.forEach(s => {
@@ -703,23 +831,30 @@ setInterval(async () => {
     if (!s.B && !s.x && now >= t) need = true;
     if (s.B && !s.B.over && Date.now() > s.B.end) need = true;
   });
-  if (need) {
-    const snap = await get(gameRef);
-    const M = norm(snap.val());
-    M.S.forEach((s, i) => {
-      const [h, m] = s.time.split(':'), t = kstNow();
-      t.setHours(+h, +m, 0, 0);
-      if (!s.B && !s.x && now >= t) {
-        if (s.P.length + s.D.length === 6) startBattle(s, M.users);
-        else s.x = 1;
-      }
-      if (s.B && !s.B.over && Date.now() > s.B.end) {
-        finBattle(s.B, '제한 시간 1시간 경과');
-        finalizeRecord(M, i + 1, s.B);
-      }
+  if (!need) return;
+  schedBusy = true;
+  try {
+    await txGame(M => {
+      const n2 = kstNow(), d2 = kstDay();
+      let changed = M.day !== d2;
+      M.S.forEach((s, i) => {
+        const [h, m] = s.time.split(':'), t = kstNow();
+        t.setHours(+h, +m, 0, 0);
+        if (!s.B && !s.x && n2 >= t) {
+          if (s.P.length + s.D.length === 6) startBattle(s, M.users);
+          else s.x = 1;
+          changed = true;
+        }
+        if (s.B && !s.B.over && Date.now() > s.B.end) {
+          finBattle(s.B, '제한 시간 1시간 경과');
+          finalizeRecord(M, i + 1, s.B);
+          changed = true;
+        }
+      });
+      if (!changed) return false;
     });
-    await set(gameRef, M);
-  }
+  } catch (e) { console.error(e); }
+  schedBusy = false;
 }, 3000);
 
 const net = {
@@ -758,141 +893,160 @@ const net = {
       return 1;
     }
     if (t === 'act') {
-      const bRef = ref(db, `vow_of_silence_game/S/${d.n - 1}/B`);
-      const snap = await get(bRef);
-      if (!snap.exists()) throw 0;
-      const b = normB(snap.val(), d.n);
-      if (!applyAct(b, myUser.id, d)) throw 0;
-      await saveBattle(d.n, b);
+      const ok = await txActBattle(d.n, myUser.id, d, 0);
+      if (!ok) throw 0;
       return 1;
     }
-    if (t === 'enter') watchSlot = d.n;
-    const snap = await get(gameRef);
-    const M = norm(snap.val());
-    let retMsg = '';
-    if (t === 'apply') {
-      const s = M.S[d.n - 1];
-      const u = M.users.find(x => x.id === myUser.id);
-      const tm = u ? u.team : myUser.team;
-      if (!s || s.B || s.x || !tm || s[tm].length >= 3 || s[tm].some(x => x.id === myUser.id)) throw 0;
-      if (dailyCount(M, myUser.id) >= MAX_DAILY_PLAYS) throw new Error('하루 최대 2회까지만 출전 신청할 수 있습니다.');
-      s[tm].push({ id: myUser.id, name: u ? u.name : myUser.name, team: tm });
-    } else if (t === 'cancel') {
-      const s = M.S[d.n - 1];
-      if (!s || s.B) throw 0;
-      ['P', 'D'].forEach(tm => s[tm] = s[tm].filter(x => x.id !== myUser.id));
-    } else if (t === 'auto') {
-      M.auto[myUser.id] = d.n;
-    } else if (t === 'enter') {
-      const s = M.S[d.n - 1];
+    if (t === 'auto') {
+      await set(ref(db, `vow_of_silence_game/auto/${myUser.id}`), d.n);
+      if (cache) { cache.auto = cache.auto || {}; cache.auto[myUser.id] = d.n; }
+      return 1;
+    }
+    if (t === 'enter') {
+      const s = cache && cache.S ? cache.S[d.n - 1] : null;
       if (!s || !s.B) { watchSlot = 0; throw 0; }
-      if (!s.B.units.some(u => u.id === myUser.id)) s.B.spec[myUser.id] = myUser.name;
-    } else if (t === 'leave') {
-      const s = M.S[d.n - 1];
-      if (s && s.B && s.B.spec) delete s.B.spec[myUser.id];
+      watchSlot = d.n;
+      if (!s.B.units.some(u => u.id === myUser.id)) {
+        await set(ref(db, `vow_of_silence_game/S/${d.n - 1}/B/spec/${myUser.id}`), myUser.name);
+      }
+      publishState(cache);
+      return 1;
+    }
+    if (t === 'leave') {
+      const s = cache && cache.S ? cache.S[d.n - 1] : null;
       watchSlot = 0;
-    } else if (t === 'upgrade') {
-      const u = M.users.find(x => x.id === myUser.id);
-      const k = d.skill, l = u ? (u.lv[k] || 0) : 99;
-      if (!u || !LV[k] || l >= 4 || (u.xp || 0) < LV[k].c[l]) throw 0;
-      u.xp -= LV[k].c[l];
-      u.lv[k] = l + 1;
-    } else if (t === 'setTeam') {
-      adm();
-      const u = M.users.find(x => x.id === d.id && x.role !== 'admin');
-      if (!u || !['P', 'D'].includes(d.team)) throw new Error('유효하지 않은 요청입니다.');
-      const inLive = M.S.some(s => s.B && !s.B.over && s.B.units.some(x => x.id === u.id));
-      if (inLive) throw new Error('현재 진행 중인 전투에 참여 중인 캐릭터는 진영을 변경할 수 없습니다.');
-      if (u.team !== d.team) {
-        u.team = d.team;
-        let removed = 0;
-        M.S.forEach(s => {
-          if (!s.B) {
-            ['P', 'D'].forEach(tm => {
-              const before = s[tm].length;
-              s[tm] = s[tm].filter(x => x.id !== u.id);
-              if (s[tm].length < before) removed++;
-            });
+      if (s && s.B && s.B.spec && s.B.spec[myUser.id]) {
+        await set(ref(db, `vow_of_silence_game/S/${d.n - 1}/B/spec/${myUser.id}`), null);
+      }
+      return 1;
+    }
+    const { M, ret } = await txGame(M => {
+      if (t === 'apply') {
+        const s = M.S[d.n - 1];
+        const u = M.users.find(x => x.id === myUser.id);
+        const tm = u ? u.team : myUser.team;
+        if (!s || s.B || s.x || !tm || s[tm].length >= 3 || s[tm].some(x => x.id === myUser.id)) throw 0;
+        if (dailyCount(M, myUser.id) >= MAX_DAILY_PLAYS) throw new Error('하루 최대 2회까지만 출전 신청할 수 있습니다.');
+        s[tm].push({ id: myUser.id, name: u ? u.name : myUser.name, team: tm });
+      } else if (t === 'cancel') {
+        const s = M.S[d.n - 1];
+        if (!s || s.B) throw 0;
+        ['P', 'D'].forEach(tm => s[tm] = s[tm].filter(x => x.id !== myUser.id));
+      } else if (t === 'upgrade') {
+        const u = M.users.find(x => x.id === myUser.id);
+        const k = d.skill, l = u ? (u.lv[k] || 0) : 99;
+        if (!u || !LV[k] || l >= 4 || (u.xp || 0) < LV[k].c[l]) throw 0;
+        u.xp -= LV[k].c[l];
+        u.lv[k] = l + 1;
+      } else if (t === 'setTeam') {
+        adm();
+        const u = M.users.find(x => x.id === d.id && x.role !== 'admin');
+        if (!u || !['P', 'D'].includes(d.team)) throw new Error('유효하지 않은 요청입니다.');
+        const inLive = M.S.some(s => s.B && !s.B.over && s.B.units.some(x => x.id === u.id));
+        if (inLive) throw new Error('현재 진행 중인 전투에 참여 중인 캐릭터는 진영을 변경할 수 없습니다.');
+        if (u.team !== d.team) {
+          u.team = d.team;
+          let removed = 0;
+          M.S.forEach(s => {
+            if (!s.B) {
+              ['P', 'D'].forEach(tm => {
+                const before = s[tm].length;
+                s[tm] = s[tm].filter(x => x.id !== u.id);
+                if (s[tm].length < before) removed++;
+              });
+            }
+          });
+          return `${u.name}의 진영이 ${d.team === 'P' ? '불사조 기사단' : '죽음을 먹는 자'}으로 변경되었습니다.${removed ? ' (미시작 신청 좌석 자동 정리됨)' : ''}`;
+        }
+      } else if (t === 'setPw') {
+        adm();
+        const pw = String(d.pw ?? '').trim();
+        if (!pw) throw new Error('비밀번호를 입력해 주세요.');
+        const u = M.users.find(x => x.id === d.id);
+        if (!u) throw new Error('계정을 찾지 못했습니다.');
+        u.pw = pw;
+        return `${u.name}(${u.id})의 비밀번호가 변경되었습니다.`;
+      } else if (t === 'giveXp') {
+        adm();
+        const delta = parseInt(d.delta, 10);
+        if (!delta || Number.isNaN(delta)) throw new Error('0이 아닌 숫자를 입력해 주세요.');
+        let cnt = 0, label = '';
+        M.users.forEach(u => {
+          if (u.role === 'admin') return;
+          const hit = d.scope === 'all' || (d.scope === 'P' && u.team === 'P') || (d.scope === 'D' && u.team === 'D') || (d.id && u.id === d.id);
+          if (hit) {
+            u.xp = Math.max(0, (u.xp || 0) + delta);
+            cnt++;
+            label = u.name;
           }
         });
-        retMsg = `${u.name}의 진영이 ${d.team === 'P' ? '불사조 기사단' : '죽음을 먹는 자'}으로 변경되었습니다.${removed ? ' (미시작 신청 좌석 자동 정리됨)' : ''}`;
+        if (!cnt) throw new Error('지급 대상 캐릭터를 찾지 못했습니다.');
+        const sign = delta > 0 ? `+${delta}` : `${delta}`;
+        const who = d.scope === 'all' ? `전체 캐릭터(${cnt}명)` : d.scope === 'P' ? `불사조 기사단(${cnt}명)` : d.scope === 'D' ? `죽음을 먹는 자(${cnt}명)` : label;
+        return `${who}에게 경험치 ${sign} EXP가 적용되었습니다.`;
+      } else if (t === 'resetStats') {
+        adm();
+        M.users.forEach(u => { if (d.id === 'all' || u.id === d.id) { u.xp = 0; u.lv = ZERO(); } });
+      } else if (t === 'resetHistory') {
+        adm();
+        M.history = [];
+      } else if (t === 'setTimes') {
+        adm();
+        M.times = d.times;
+        M.S.forEach((s, i) => s.time = d.times[i]);
+      } else if (t === 'forceStart') {
+        adm();
+        const s = M.S[d.n - 1];
+        if (!s) throw 0;
+        s.x = 0;
+        ['P', 'D'].forEach(tm => {
+          while (s[tm].length < 3) s[tm].push({ id: 'bot' + tm + s[tm].length, name: '봇' + tm + (s[tm].length + 1), team: tm, bot: 1 });
+        });
+        startBattle(s, M.users);
+      } else if (t === 'forceEnd') {
+        adm();
+        const s = M.S[d.n - 1];
+        if (!s || !s.B || s.B.over) throw new Error('현재 진행 중인 전투가 아닙니다.');
+        finBattle(s.B, '관리자 강제 종료');
+        finalizeRecord(M, d.n, s.B);
+        return `${d.n}타임 전투를 강제 종료했습니다.`;
+      } else if (t === 'resetSlot') {
+        adm();
+        const s = M.S[d.n - 1];
+        if (!s) throw 0;
+        M.S[d.n - 1] = { n: s.n, time: s.time, P: [], D: [], B: null, x: 0 };
+        return `${d.n}타임이 초기화되었습니다.`;
+      } else if (t === 'addUser') {
+        adm();
+        if (!d.id || !d.pw || !d.name || !['P', 'D'].includes(d.team) || M.users.some(u => u.id === d.id || u.name === d.name)) throw 0;
+        M.users.push({ id: d.id, pw: d.pw, name: d.name, team: d.team, role: 'user', xp: 0, lv: ZERO() });
+      } else if (t === 'delUser') {
+        adm();
+        const i = M.users.findIndex(u => u.id === d.id && u.role !== 'admin');
+        if (i < 0) throw 0;
+        M.users.splice(i, 1);
+        M.S.forEach(s => { if (!s.B) ['P', 'D'].forEach(tm => s[tm] = s[tm].filter(x => x.id !== d.id)); });
+        if (M.auto) delete M.auto[d.id];
+      } else if (t === 'resetDay') {
+        adm();
+        M.dailyDone = {};
+        M.S = initSlots(M.times, M.auto, M.users);
       }
-    } else if (t === 'setPw') {
-      adm();
-      const pw = String(d.pw ?? '').trim();
-      if (!pw) throw new Error('비밀번호를 입력해 주세요.');
-      const u = M.users.find(x => x.id === d.id);
-      if (!u) throw new Error('계정을 찾지 못했습니다.');
-      u.pw = pw;
-      retMsg = `${u.name}(${u.id})의 비밀번호가 변경되었습니다.`;
-    } else if (t === 'giveXp') {
-      adm();
-      const delta = parseInt(d.delta, 10);
-      if (!delta || Number.isNaN(delta)) throw new Error('0이 아닌 숫자를 입력해 주세요.');
-      let cnt = 0, label = '';
-      M.users.forEach(u => {
-        if (u.role === 'admin') return;
-        const hit = d.scope === 'all' || (d.scope === 'P' && u.team === 'P') || (d.scope === 'D' && u.team === 'D') || (d.id && u.id === d.id);
-        if (hit) {
-          u.xp = Math.max(0, (u.xp || 0) + delta);
-          cnt++;
-          label = u.name;
-        }
-      });
-      if (!cnt) throw new Error('지급 대상 캐릭터를 찾지 못했습니다.');
-      const sign = delta > 0 ? `+${delta}` : `${delta}`;
-      const who = d.scope === 'all' ? `전체 캐릭터(${cnt}명)` : d.scope === 'P' ? `불사조 기사단(${cnt}명)` : d.scope === 'D' ? `죽음을 먹는 자(${cnt}명)` : label;
-      retMsg = `${who}에게 경험치 ${sign} EXP가 적용되었습니다.`;
-    } else if (t === 'resetStats') {
-      adm();
-      M.users.forEach(u => { if (d.id === 'all' || u.id === d.id) { u.xp = 0; u.lv = ZERO(); } });
-    } else if (t === 'resetHistory') {
-      adm();
-      M.history = [];
-    } else if (t === 'setTimes') {
-      adm();
-      M.times = d.times;
-      M.S.forEach((s, i) => s.time = d.times[i]);
-    } else if (t === 'forceStart') {
-      adm();
-      const s = M.S[d.n - 1];
-      if (!s) throw 0;
-      s.x = 0;
-      ['P', 'D'].forEach(tm => {
-        while (s[tm].length < 3) s[tm].push({ id: 'bot' + tm + s[tm].length, name: '봇' + tm + (s[tm].length + 1), team: tm, bot: 1 });
-      });
-      startBattle(s, M.users);
-    } else if (t === 'addUser') {
-      adm();
-      if (!d.id || !d.pw || !d.name || !['P', 'D'].includes(d.team) || M.users.some(u => u.id === d.id || u.name === d.name)) throw 0;
-      M.users.push({ id: d.id, pw: d.pw, name: d.name, team: d.team, role: 'user', xp: 0, lv: ZERO() });
-    } else if (t === 'delUser') {
-      adm();
-      const i = M.users.findIndex(u => u.id === d.id && u.role !== 'admin');
-      if (i < 0) throw 0;
-      M.users.splice(i, 1);
-      M.S.forEach(s => { if (!s.B) ['P', 'D'].forEach(tm => s[tm] = s[tm].filter(x => x.id !== d.id)); });
-      if (M.auto) delete M.auto[d.id];
+    });
+    if (t === 'delUser') {
       await set(ref(db, `vow_of_silence_sprites/${d.id}`), null);
-    } else if (t === 'resetDay') {
-      adm();
-      M.dailyDone = {};
-      M.S = initSlots(M.times, M.auto, M.users);
     }
-    await set(gameRef, M);
-    cache = M;
-    if (t === 'enter') publishState(M);
     if (t === 'upgrade') {
       const u = M.users.find(x => x.id === myUser.id);
       return { xp: u.xp, lv: u.lv };
     }
-    return retMsg || 1;
+    return ret || 1;
   }
 };
 
 /* ============ CLIENT ============ */
 const $=s=>document.querySelector(s),app=$('#app');
-let me=null,slots=[],hist=[],B=null,cur=0,sel={k:null,t:null},uploadTarget=null,modalCb=null;
+let me=null,slots=[],hist=[],B=null,cur=0,sel={k:null,t:null},uploadTarget=null,modalCb=null,acting=false;
 const STL={open:'모집 중',full:'정원 마감',live:'전투 진행 중',done:'종료',cancel:'미진행'};
 const getWins=()=>({P:hist.filter(h=>h.w=='P').length,D:hist.filter(h=>h.w=='D').length});
 let isLight = safeGet('vos_theme') === 'light';
@@ -944,7 +1098,7 @@ net.on('history',h=>{
 net.on('slots',s=>{
   slots=s;
   if(location.hash=='#apply')drawApply();
-  if(location.hash=='#admin')s.forEach(x=>{const e=document.querySelector('[data-st="'+x.n+'"]');if(e)e.textContent=STL[x.status]});
+  if(location.hash=='#admin')s.forEach(x=>{const e=document.querySelector('[data-st="'+x.n+'"]');if(e)e.textContent=STL[x.status];const fe=document.querySelector('[data-fe="'+x.n+'"]');if(fe)fe.disabled=x.status!='live'});
 });
 net.on('battle',b=>{B=b;upd()});
 net.on('sprites',()=>{
@@ -963,19 +1117,19 @@ function route(){const h=location.hash||'#login';
  if(h.startsWith('#battle/')){cur=+h.split('/')[1];buildBattle();return net.send('enter',{n:cur}).catch(()=>location.hash=me.role=='admin'?'#admin':'#apply')}
  drawApply()}
 addEventListener('hashchange',route);
-function drawLogin(){me=null;myUser=null;app.innerHTML=`<div class="lg"><h1>VOWOFSILENCE</h1><input id="u" type="text" placeholder="USER ID" autocomplete="username"><input id="p" type="password" placeholder="PASSWORD" autocomplete="current-password"><label class="keep"><input type="checkbox" id="kp">로그인 유지</label><small id="er"></small></div>`;
- const go=async()=>{const id=$('#u').value.trim(),pw=$('#p').value;$('#er').textContent='';try{me=await net.send('login',{id,pw});if($('#kp').checked)safeSet('vos_auth',JSON.stringify({id,pw}));else safeDel('vos_auth');await net.send('slots');const target=me.role=='admin'?'#admin':'#apply';if(location.hash==target)route();else location.hash=target}catch(e){const msg=e&&e.code=='AUTH'?e.message:`DB 연결/권한 오류(${(e&&(e.code||e.message))||dbErr||'네트워크 차단'}): Firebase Realtime Database 규칙(테스트 모드 30일 만료 등)을 확인해 주세요.`;$('#er').textContent=msg}};
- $('#p').onkeydown=e=>{if(e.key=='Enter')go()};$('#u').onkeydown=e=>{if(e.key=='Enter')$('#p').focus()};$('#u').focus()}
+function drawLogin(){me=null;myUser=null;app.innerHTML=`<div class="lg"><h1>VOWOFSILENCE</h1><input id="u" type="text" placeholder="USER ID" autocomplete="username"><input id="p" type="password" placeholder="PASSWORD" autocomplete="current-password"><label class="keep"><input type="checkbox" id="kp">로그인 유지</label><button id="lg-btn" class="lg-btn" type="button">LOGIN</button><small id="er"></small></div>`;
+ const go=async()=>{const id=$('#u').value.trim(),pw=$('#p').value;$('#er').textContent='';try{me=await net.send('login',{id,pw});safeSSSet('vos_sess',JSON.stringify({id,pw}));if($('#kp').checked)safeSet('vos_auth',JSON.stringify({id,pw}));else safeDel('vos_auth');await net.send('slots');const target=me.role=='admin'?'#admin':'#apply';if(location.hash==target)route();else location.hash=target}catch(e){const msg=e&&e.code=='AUTH'?e.message:`DB 연결/권한 오류(${(e&&(e.code||e.message))||dbErr||'네트워크 차단'}): Firebase Realtime Database 규칙(테스트 모드 30일 만료 등)을 확인해 주세요.`;$('#er').textContent=msg}};
+ $('#lg-btn').onclick=go;$('#p').onkeydown=e=>{if(e.key=='Enter')go()};$('#u').onkeydown=e=>{if(e.key=='Enter')$('#p').focus()};$('#u').focus()}
 function drawApply(){const ap=(t)=>{const[h]=t.split(':');return t+(+h>=12?' P.M':' A.M')},pills=a=>[0,1,2].map(i=>a[i]?`<div class="pl">${esc(a[i])}</div>`:`<div class="pl e">캐릭터 이름</div>`).join('');
  const lab={live:'현재 전투가 진행 중입니다.',done:'전투가 종료되었습니다.',full:'곧 전투가 시작됩니다.',cancel:'인원 미달로 미진행',open:'인원 모집 중'},w=getWins(),used=myDailyUsed(),limitHit=used>=MAX_DAILY_PLAYS;
  app.innerHTML=`<div class="ap-wrap"><div class="ap"><h2>전투 신청</h2>
  <div class="win-bar"><span>불사조 기사단<b>${w.P}승</b></span><span>죽음을 먹는 자<b>${w.D}승</b></span><span>오늘 출전<b>${used}/${MAX_DAILY_PLAYS}회</b></span></div>
  <div class="au-bar"><a href="#upgrade">스킬 강화 ▶</a><a href="#history">전투 내역 ▶</a><label class="au">자정 자동 신청 <select id="au"><option value="0">사용 안 함</option>${slots.map(s=>`<option value="${s.n}" ${me.auto==s.n?'selected':''}>${s.n}타임</option>`).join('')}</select></label><button class="ap-lo" data-theme-toggle>${isLight?'☾ 다크 모드':'☀ 라이트 모드'}</button><button class="ap-lo" id="lo">로그아웃</button></div>
- ${slots.map(s=>{const mine=inSlot(s),left=me.team?3-s[me.team].length:0,play=mine&&(s.status=='live'||s.status=='done'),dis=s.status!='open'||!me.team||(!mine&&(!left||limitHit));
+ ${slots.map(s=>{const mine=inSlot(s),left=me.team?3-s[me.team].length:0,play=mine&&(s.status=='live'||s.status=='done'),canCancel=mine&&(s.status=='open'||s.status=='full'),canApply=!mine&&s.status=='open'&&!!me.team&&left>0&&!limitHit,dis=!(canCancel||canApply);
  return`<section class="sl"><div class="hd"><span>${s.n}타임</span><span class="tm">${ap(s.time)}</span></div>
  <div class="scb"><span>SCORE</span><div class="nums"><b>${s.score[0]}</b><b>${s.score[1]}</b></div><small>PHOENIX · DEATH EATER</small></div>
  <div class="nm"><i>신청 현황</i><div>${pills(s.P)}${pills(s.D)}</div></div>
- <div class="bs"><button data-a="${mine?'cancel':'apply'}" data-n="${s.n}" ${dis?'disabled':''}>▶ ${mine?'신청 취소':'신청하기'}<small>${!mine&&limitHit&&s.status=='open'?'일일 출전 한도 도달 (2/2)':`진영 잔여 좌석 수: ${left}`}</small></button>
+ <div class="bs"><button data-a="${mine?'cancel':'apply'}" data-n="${s.n}" ${dis?'disabled':''}>▶ ${mine?'신청 취소':'신청하기'}<small>${canCancel&&s.status=='full'?'전투 시작 전 취소 가능':!mine&&limitHit&&s.status=='open'?'일일 출전 한도 도달 (2/2)':`진영 잔여 좌석 수: ${left}`}</small></button>
  <button data-a="watch" data-n="${s.n}" ${['live','done'].includes(s.status)?'':'disabled'}>▶ ${play?'입장하기':'관전하기'}<small>${lab[s.status]}</small></button></div></section>`}).join('')}</div></div>`;
  $('#au').onchange=e=>{me.auto=+e.target.value;net.send('auto',{n:me.auto})}}
 function drawHistory(){const w=getWins();
@@ -1005,10 +1159,10 @@ app.onclick=async e=>{if(e.target.closest('[data-theme-toggle]')){applyTheme(!is
  const b=e.target.closest('button[data-a]'),f=e.target.closest('[data-f]');
  if(b){const n=+b.dataset.n,a=b.dataset.a;if(a=='watch')location.hash='#battle/'+n;else net.send(a,{n}).catch(()=>{})}
  const up=e.target.closest('[data-up]');if(up)net.send('upgrade',{skill:up.dataset.up}).then(drawUp).catch(()=>{});
- if(e.target.dataset.pwSave){const id=e.target.dataset.pwSave,inp=document.querySelector(`[data-pw-in="${id}"]`),pw=inp?inp.value.trim():'';net.send('setPw',{id,pw}).then(msg=>{if(me&&id===me.id&&safeGet('vos_auth'))safeSet('vos_auth',JSON.stringify({id,pw}));if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'비밀번호 변경에 실패했습니다.'));return}
+ if(e.target.dataset.pwSave){const id=e.target.dataset.pwSave,inp=document.querySelector(`[data-pw-in="${id}"]`),pw=inp?inp.value.trim():'';net.send('setPw',{id,pw}).then(msg=>{if(me&&id===me.id){safeSSSet('vos_sess',JSON.stringify({id,pw}));if(safeGet('vos_auth'))safeSet('vos_auth',JSON.stringify({id,pw}))}if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'비밀번호 변경에 실패했습니다.'));return}
  if(e.target.dataset.xpAdd){const id=e.target.dataset.xpAdd,inp=document.querySelector(`[data-xp-in="${id}"]`),delta=inp?parseInt(inp.value,10):0;net.send('giveXp',{id,delta}).then(msg=>{if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'경험치 지급에 실패했습니다.'));return}
  if(e.target.id=='xp-bulk'){const scope=$('#xp-scope').value,delta=parseInt($('#xp-amt').value,10);net.send('giveXp',{scope,delta}).then(msg=>{if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'일괄 지급에 실패했습니다.'));return}
- if(e.target.dataset.r)net.send('resetStats',{id:e.target.dataset.r}).then(drawAdmin);
+ if(e.target.dataset.r){const id=e.target.dataset.r,nm=e.target.dataset.nm||id;askConfirm(`${nm}(${id})의 경험치와 스킬 단계를 초기화할까요?`,()=>net.send('resetStats',{id}).then(()=>{admMsg(`${nm}의 스탯이 초기화되었습니다.`);drawAdmin()}));return}
  if(e.target.dataset.sp){uploadTarget={kind:'char',id:e.target.dataset.sp};$('#sp-file').click();return}
  if(e.target.dataset.spDel){const id=e.target.dataset.spDel;net.send('setSprite',{id,dataUrl:null}).then(()=>admMsg(`도트 이미지가 삭제되었습니다. (${id})`)).catch(()=>admMsg('이미지 삭제에 실패했습니다.'));return}
  if(e.target.dataset.skSp){uploadTarget={kind:'skill',id:e.target.dataset.skSp};$('#sp-file').click();return}
@@ -1016,13 +1170,18 @@ app.onclick=async e=>{if(e.target.closest('[data-theme-toggle]')){applyTheme(!is
  if(e.target.id=='ra')askConfirm('모든 계정의 경험치와 스킬 단계를 초기화할까요?',()=>net.send('resetStats',{id:'all'}).then(drawAdmin));
  if(e.target.id=='rh')askConfirm('모든 전투 내역과 진영 승리 횟수를 초기화할까요?',()=>net.send('resetHistory').then(()=>admMsg('전투 내역과 승수가 초기화되었습니다.')));
  if(e.target.id=='gh')location.hash='#history';
- if(f){const n=+f.dataset.f;net.send('forceStart',{n}).then(()=>admMsg(`${n}타임 전투가 시작되었습니다.`)).catch(()=>admMsg('시작에 실패했습니다.'))}
+ if(f){const n=+f.dataset.f;net.send('forceStart',{n}).then(()=>{admMsg(`${n}타임 전투가 시작되었습니다.`);drawAdmin()}).catch(()=>admMsg('시작에 실패했습니다.'))}
+ if(e.target.dataset.fe){const n=+e.target.dataset.fe;askConfirm(`${n}타임 진행 중인 전투를 강제 종료할까요? (현재 점수 기준으로 승패가 확정되고 경험치가 지급됩니다.)`,()=>net.send('forceEnd',{n}).then(msg=>{if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'강제 종료에 실패했습니다.')));return}
+ if(e.target.dataset.rsl){const n=+e.target.dataset.rsl;askConfirm(`${n}타임의 신청 현황 및 전투 기록만 초기화할까요? (다른 타임은 유지됩니다.)`,()=>net.send('resetSlot',{n}).then(msg=>{if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(()=>admMsg('타임 초기화에 실패했습니다.')));return}
  if(e.target.dataset.w)location.hash='#battle/'+e.target.dataset.w;
  if(e.target.id=='na')net.send('addUser',{id:$('#ni').value.trim(),pw:$('#np').value,name:$('#nn').value.trim(),team:$('#nt').value}).then(drawAdmin).catch(()=>$('#ae').textContent='추가할 수 없습니다. 모든 칸을 채우고, 아이디와 캐릭터 이름이 겹치지 않는지 확인하세요.');
- if(e.target.dataset.d)net.send('delUser',{id:e.target.dataset.d}).then(drawAdmin);
+ if(e.target.dataset.d){const id=e.target.dataset.d,nm=e.target.dataset.nm||id;askConfirm(`${nm}(${id}) 계정을 영구 삭제할까요? 등록된 도트 이미지도 함께 삭제됩니다.`,()=>net.send('delUser',{id}).then(()=>{admMsg(`${nm}(${id}) 계정이 삭제되었습니다.`);drawAdmin()}));return}
  if(e.target.id=='sv')net.send('setTimes',{times:[...document.querySelectorAll('[data-t]')].map(i=>i.value)}).then(()=>admMsg('전투 시간이 저장되었습니다.'));
- if(e.target.id=='rs')net.send('resetDay').then(()=>admMsg('오늘 신청 현황이 초기화되었습니다.'));
- if(e.target.id=='lo'){safeDel('vos_auth');location.hash='#login';route()}
+ if(e.target.id=='rs')askConfirm('오늘 모든 타임(1~4타임)의 신청 현황과 진행 중인 전투를 초기화할까요?',()=>net.send('resetDay').then(()=>{admMsg('오늘 신청 현황이 초기화되었습니다.');drawAdmin()}));
+ if(e.target.id=='lo'){safeDel('vos_auth');safeSSDel('vos_sess');location.hash='#login';route()}
+ if(e.target.id=='send-btn'){submitAct();return}
+ if(e.target.id=='log-copy'){copyBattleLog(e.target);return}
+ if(e.target.id=='log-save'){saveBattleLog();return}
  const sk=e.target.closest('.skill'),cd=e.target.closest('.cd');
  if(sk){sel.k=sel.k==sk.dataset.k?null:sk.dataset.k;sel.t=null;upd()}
  if(cd&&sel.k&&sel.k!='inc'){const u=allU().find(x=>x.id==cd.dataset.u),ally=sel.k=='pro'||sel.k=='hea',mt=myUnit(),team=B.teams.P.includes(u)?'P':'D',my=B.teams.P.includes(mt)?'P':'D';
@@ -1036,7 +1195,7 @@ async function drawUp(){const pf=await net.send('profile');me.xp=pf.xp;me.lv=pf.
 async function drawAdmin(){const us=await net.send('users'),w=getWins();
  const prevMsg=$('#adm-msg')?$('#adm-msg').textContent:'';
  app.innerHTML=`<div class="ad-wrap"><div class="ad"><h2>운영 페이지</h2><h3>전투 시간</h3>
- ${slots.map(s=>`<div><b>${s.n}타임</b><input type="time" data-t="${s.n}" value="${s.time}"><span data-st="${s.n}">${STL[s.status]}</span><button data-f="${s.n}">봇으로 채우고 즉시 시작</button><button class="sub" data-w="${s.n}">관전</button></div>`).join('')}
+ ${slots.map(s=>`<div><b>${s.n}타임</b><input type="time" data-t="${s.n}" value="${s.time}"><span data-st="${s.n}">${STL[s.status]}</span><button data-f="${s.n}">봇으로 채우고 즉시 시작</button><button class="sub" data-w="${s.n}">관전</button><button class="sub" data-fe="${s.n}" ${s.status=='live'?'':'disabled'}>강제 종료</button><button class="sub" data-rsl="${s.n}">타임 초기화</button></div>`).join('')}
  <div id="adm-msg">${esc(prevMsg)}</div>
  <div><button id="sv">시간 저장</button><button class="sub" id="rs">신청 초기화</button><button class="sub" id="gh">전투 내역 보기 (${w.P}승 : ${w.D}승)</button></div>
  <h3>주문 아이콘 관리</h3>
@@ -1044,26 +1203,83 @@ async function drawAdmin(){const us=await net.send('users'),w=getWins();
  <h3>계정 관리</h3>
  <div><input id="ni" placeholder="아이디"><input id="np" placeholder="비밀번호"><input id="nn" placeholder="캐릭터 이름"><select id="nt"><option value="P">불사조 기사단</option><option value="D">죽음을 먹는 자</option></select><button id="na">추가</button></div><small id="ae"></small>
  <div><b>경험치 일괄 지급</b><select id="xp-scope"><option value="all">전체 유저</option><option value="P">불사조 기사단</option><option value="D">죽음을 먹는 자</option></select><input id="xp-amt" class="xp-in" type="number" value="5" min="-999" max="999"><button id="xp-bulk">일괄 적용</button><small>(음수 입력 시 차감, 최소 0 유지)</small></div>
- <div class="tbl-wrap"><table><tr><th>도트</th><th>아이디</th><th>비밀번호</th><th>캐릭터</th><th>진영</th><th>경험치 (임의 지급)</th><th>스킬 단계</th><th></th></tr>${us.filter(u=>u.role!='admin').map(u=>{const img=sprites[u.id];return`<tr><td><div class="sp-cell"><div class="sp-thumb">${img?`<img src="${img}" alt="${esc(u.name)}">`:'없음'}</div><button class="sub" data-sp="${esc(u.id)}">${img?'변경':'등록'}</button>${img?`<button class="sub" data-sp-del="${esc(u.id)}" aria-label="도트 삭제">×</button>`:''}</div></td><td>${esc(u.id)}</td><td><div class="pw-cell"><input type="text" class="pw-in" data-pw-in="${esc(u.id)}" value="${esc(u.pw)}"><button class="sub" data-pw-save="${esc(u.id)}">변경</button></div></td><td>${esc(u.name)}</td><td><select data-team="${esc(u.id)}"><option value="P" ${u.team=='P'?'selected':''}>불사조</option><option value="D" ${u.team=='D'?'selected':''}>죽음</option></select></td><td><div class="xp-cell"><b>${u.xp}</b><input type="number" class="xp-in" data-xp-in="${esc(u.id)}" value="5" min="-999" max="999"><button class="sub" data-xp-add="${esc(u.id)}">적용</button></div></td><td>${Object.values(u.lv).join('/')}</td><td><button class="sub" data-r="${esc(u.id)}">초기화</button> <button data-d="${esc(u.id)}">삭제</button></td></tr>`}).join('')}</table></div>
+ <div class="tbl-wrap"><table><tr><th>도트</th><th>아이디</th><th>비밀번호</th><th>캐릭터</th><th>진영</th><th>경험치 (임의 지급)</th><th>스킬 단계</th><th></th></tr>${us.filter(u=>u.role!='admin').map(u=>{const img=sprites[u.id];return`<tr><td><div class="sp-cell"><div class="sp-thumb">${img?`<img src="${img}" alt="${esc(u.name)}">`:'없음'}</div><button class="sub" data-sp="${esc(u.id)}">${img?'변경':'등록'}</button>${img?`<button class="sub" data-sp-del="${esc(u.id)}" aria-label="도트 삭제">×</button>`:''}</div></td><td>${esc(u.id)}</td><td><div class="pw-cell"><input type="text" class="pw-in" data-pw-in="${esc(u.id)}" value="${esc(u.pw)}"><button class="sub" data-pw-save="${esc(u.id)}">변경</button></div></td><td>${esc(u.name)}</td><td><select data-team="${esc(u.id)}"><option value="P" ${u.team=='P'?'selected':''}>불사조</option><option value="D" ${u.team=='D'?'selected':''}>죽음</option></select></td><td><div class="xp-cell"><b>${u.xp}</b><input type="number" class="xp-in" data-xp-in="${esc(u.id)}" value="5" min="-999" max="999"><button class="sub" data-xp-add="${esc(u.id)}">적용</button></div></td><td>${Object.values(u.lv).join('/')}</td><td><button class="sub" data-r="${esc(u.id)}" data-nm="${esc(u.name)}">초기화</button> <button data-d="${esc(u.id)}" data-nm="${esc(u.name)}">삭제</button></td></tr>`}).join('')}</table></div>
  ${(()=>{const au=us.find(u=>u.role=='admin');return au?`<div><b>관리자 비밀번호 (${esc(au.id)})</b><input type="text" class="pw-in" data-pw-in="${esc(au.id)}" value="${esc(au.pw)}"><button class="sub" data-pw-save="${esc(au.id)}">변경</button></div>`:''})()}
  <small>스킬 단계 순서: 스투페파이/인센디오/프로테고/치유/엑스펠리아무스. 진영 변경 시 기존 경험치·스킬·과거 전적은 유지되며, 진행 중인 전투에 참여 중인 캐릭터는 변경할 수 없습니다.</small>
  <small>도트 이미지: PNG/WebP/GIF (원본 최대 2MB, 128×128px 초과 시 픽셀 선명도를 유지해 자동 리사이징 · 최종 100KB 이하 별도 노드 저장)</small>
  <div><button id="ra">전체 스탯 초기화</button><button id="rh">전투 내역·승수 초기화</button><button class="sub" data-theme-toggle>${isLight?'☾ 다크 모드':'☀ 라이트 모드'}</button><button class="sub" id="lo">로그아웃</button></div></div></div>`}
+function formatBattleLog(){
+ if(!B)return'';
+ const sl=slots.find(s=>s.n==B.n);
+ const day=cache&&cache.day?cache.day:kstDay();
+ const head=[
+  `[VOW OF SILENCE] ${day} ${B.n}타임 (${sl?sl.time:''}) 전투 로그`,
+  `불사조 기사단: ${B.teams.P.map(u=>u.name).join(', ')}`,
+  `죽음을 먹는 자: ${B.teams.D.map(u=>u.name).join(', ')}`,
+  `스코어: PHOENIX ${B.score.P} : ${B.score.D} DEATH`,
+  ''
+ ];
+ const body=B.log.map(l=>l.k=='sys'?l.text:`[${l.turn}턴] ${l.name}${l.to?' ▸ '+l.to:''}: ${l.text}`);
+ return head.concat(body).join('\n');
+}
+function copyBattleLog(btn){
+ const txt=formatBattleLog();
+ if(!txt)return;
+ const done=()=>{const prev=btn.textContent;btn.textContent='복사됨';setTimeout(()=>{btn.textContent=prev},1400)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+ }else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,cb){
+ const ta=document.createElement('textarea');
+ ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy');if(cb)cb()}catch{}
+ ta.remove();
+}
+function saveBattleLog(){
+ const txt=formatBattleLog();
+ if(!txt)return;
+ const day=cache&&cache.day?cache.day:kstDay();
+ const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download=`vos_log_${day}_${B.n}slot.txt`;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function submitAct(){
+ if(acting)return;
+ const mt=myUnit();if(!B||!mt||B.over)return;
+ if(B.cur!=me.id)return flash('아직 내 차례가 아닙니다.');
+ if(!sel.k)return flash('사용할 주문을 선택하세요.');
+ if(sel.k=='inc'&&isIncBlocked(mt,B.turn))return flash('인센디오는 연속된 라운드에 사용할 수 없습니다.');
+ if(sel.k!='inc'&&!sel.t&&sel.k!='pro'&&sel.k!='hea')return flash('공격 대상을 클릭해 선택하세요.');
+ acting=true;
+ const sb=$('#send-btn');if(sb)sb.disabled=true;
+ try{
+  await net.send('act',{n:cur,skill:sel.k,target:sel.t||me.id,text:$('#tx').value.trim()});
+  const tx=$('#tx');if(tx)tx.value='';
+  sel={k:null,t:null};
+ }catch{
+  flash('사용할 수 없는 행동입니다.');
+ }finally{
+  acting=false;
+  upd();
+ }
+}
 function buildBattle(){
  app.innerHTML=`<div class="vp"><div class="bt"><a class="home" href="${me.role=='admin'?'#admin':'#apply'}">◀HOME</a>
  <button class="th-btn" data-theme-toggle>${isLight?'☾ DARK':'☀ LIGHT'}</button>
  <div class="od" id="od">전투 격화 · 공격 +30% · 방어/회복 -30%</div>
  <div class="sk">${Object.entries(SK).map(([k,v])=>`<div class="skill" data-k="${k}" data-tip="${v[2]}"><b>${v[0]}</b><div><em></em></div></div>`).join('')}</div>
+ <div class="sk-tip-mob" id="sk-tip-mob"></div>
  <div class="pn" id="pp"></div><h3 class="tl">Order Of The Phoenix</h3><div class="tord" id="tord"></div><h3 class="tl r">Death Eater</h3><div class="pn" id="dp"></div>
- <div class="lb" id="lb">사용 주문 이름</div><div class="tmr dim" id="tmr"><span>TIME</span><b>01:00</b></div><textarea id="tx" placeholder="이곳에 지문을 입력합니다."></textarea>
+ <div class="lb" id="lb">사용 주문 이름</div><div class="tmr dim" id="tmr"><span>TIME</span><b>01:00</b></div>
+ <div class="tx-wrap"><textarea id="tx" placeholder="이곳에 지문을 입력합니다."></textarea><button id="send-btn" class="send-btn" type="button">전송</button></div>
  <div class="score"><div>PHOENIX<b id="sp">0</b></div><div>DEATH<b id="sd">0</b></div></div><div class="spec" id="spec"></div>
- <div class="chat"><header><span id="clk"></span><button id="fold" aria-label="채팅 접기">▼</button></header><div id="msgs"></div></div></div></div>`;
- $('#tx').onkeydown=e=>{if(e.isComposing||e.key!='Enter'||e.shiftKey)return;e.preventDefault();
-  const mt=myUnit();if(!B||!mt||B.over)return;if(B.cur!=me.id)return flash('아직 내 차례가 아닙니다.');
-  if(!sel.k)return flash('사용할 주문을 선택하세요.');
-  if(sel.k=='inc'&&isIncBlocked(mt,B.turn))return flash('인센디오는 연속된 라운드에 사용할 수 없습니다.');
-  if(sel.k!='inc'&&!sel.t&&sel.k!='pro'&&sel.k!='hea')return flash('공격 대상을 클릭해 선택하세요.');
-  net.send('act',{n:cur,skill:sel.k,target:sel.t||me.id,text:$('#tx').value.trim()}).then(()=>{$('#tx').value='';sel={k:null,t:null};upd()}).catch(()=>flash('사용할 수 없는 행동입니다.'))}}
+ <div class="chat"><header><span id="clk"></span><div class="chat-acts"><button id="log-copy" class="log-btn" type="button">복사</button><button id="log-save" class="log-btn" type="button">저장</button><button id="fold" type="button" aria-label="채팅 접기">▼</button></div></header><div id="msgs"></div></div></div></div>`;
+ $('#tx').onkeydown=e=>{if(e.isComposing||e.key!='Enter'||e.shiftKey)return;e.preventDefault();submitAct()}}
 function flash(t){const l=$('#lb');if(l)l.textContent=t;setTimeout(upd,1600)}
 function upd(){try{upd0()}catch(e){const m=$('#msgs');if(m)m.textContent='화면 오류: '+e.message}}
 function upd0(){if(!B||!$('#pp'))return;const mt=myUnit(),mine=mt&&B.cur==mt.id;
@@ -1094,7 +1310,16 @@ function upd0(){if(!B||!$('#pp'))return;const mt=myUnit(),mine=mt&&B.cur==mt.id;
  const sl=slots.find(s=>s.n==B.n),c=allU().find(u=>u.id==B.cur);
  $('#clk').textContent=(sl?sl.time:'')+(B.over?' · END':' · ROUND '+B.turn);
  $('#lb').textContent=sel.k?SK[sel.k][0]:'사용 주문 이름';
- $('#tx').placeholder=!mt?'관전 중입니다.':B.over?'전투가 종료되었습니다.':mine?'내 차례입니다. 지문을 입력하고 Enter를 누르세요.':(c?c.name+'의 차례입니다.':'');
+ const mobTip=$('#sk-tip-mob');
+ if(mobTip){
+  if(sel.k&&mt){
+   const lvk=mt.lv[sel.k]||0;
+   mobTip.textContent=`[${SK[sel.k][0]}${lvk?' Lv.'+lvk:''}] ${desc(sel.k,lvk)}`;
+   mobTip.classList.add('on');
+  }else mobTip.classList.remove('on');
+ }
+ const sb=$('#send-btn');if(sb)sb.disabled=acting||!mt||!!B.over||!mine;
+ $('#tx').placeholder=!mt?'관전 중입니다.':B.over?'전투가 종료되었습니다.':mine?'내 차례입니다. 지문을 입력하고 Enter 또는 전송을 누르세요.':(c?c.name+'의 차례입니다.':'');
  const box=$('#msgs'),stick=box.scrollTop+box.clientHeight>=box.scrollHeight-40;
  box.innerHTML=B.log.map(l=>l.k=='sys'?`<div class="s ${l.text.startsWith('—')?'sep':''}">${esc(l.text)}</div>`:`<div class="m"><div class="m-hd"><b>${esc(l.name)}${l.to?' ▸ '+esc(l.to):''}</b><small>${l.turn}턴</small></div><p>${esc(l.text)}</p></div>`).join('');
  if(stick)box.scrollTop=box.scrollHeight;
@@ -1115,16 +1340,18 @@ function updTimer(){
 setInterval(updTimer,250);
 const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1600,innerHeight/900)*.82);addEventListener('resize',fit);fit();
 
-/* 저장된 로그인 정보로 자동 로그인 시도 */
+/* 저장된 로그인 정보로 자동 로그인 시도 (로그인 유지 + 같은 탭 새로고침 세션 유지) */
 (async()=>{
   try{
-    const saved=JSON.parse(safeGet('vos_auth')||'null');
+    const rawAuth=safeGet('vos_auth');
+    const saved=JSON.parse(rawAuth||safeSSGet('vos_sess')||'null');
     if(saved&&saved.id&&saved.pw){
       me=await net.send('login',saved);
+      safeSSSet('vos_sess',JSON.stringify(saved));
       await net.send('slots');
       if(!location.hash||location.hash=='#login')location.hash=me.role=='admin'?'#admin':'#apply';
     }
-  }catch(e){safeDel('vos_auth')}
+  }catch(e){safeDel('vos_auth');safeSSDel('vos_sess')}
   route();
 })();
 </script></body></html>
