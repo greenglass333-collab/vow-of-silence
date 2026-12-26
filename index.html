@@ -153,15 +153,15 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .s.sep{margin:18px 0 8px;opacity:1;font-weight:800;letter-spacing:.02em}
 /* 운영 */
 .ad-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
-.ad{width:min(980px,96vw);border:2px solid #000;border-radius:28px;padding:30px;display:grid;gap:12px;background:var(--bg)}
+.ad{width:min(1440px,96vw);border:2px solid #000;border-radius:28px;padding:32px 34px;display:grid;gap:14px;background:var(--bg)}
 .ad>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ad h3{margin-top:8px;font-weight:800}
-.ad input,.ad button,.ad select{border:1px solid #000;border-radius:99px;padding:6px 14px;background:transparent;font-weight:700}.ad input{width:130px}
+.ad input,.ad button,.ad select{border:1px solid #000;border-radius:99px;padding:6px 14px;background:transparent;font-weight:700;white-space:nowrap;flex-shrink:0}.ad input{width:140px}
 .ad button{background:#000;color:var(--bg);transition:opacity .15s}.ad button:hover{opacity:.8}
 .ad button.sub{background:transparent;color:#000}
-.ad .tbl-wrap{display:block;overflow-x:auto}
-.ad table{border-collapse:collapse;width:100%}.ad td,.ad th{text-align:left;padding:7px 8px;border-bottom:1px solid #999;font-weight:700;font-size:13px;vertical-align:middle}.ad td button{padding:4px 10px;font-size:12px}
+.ad .tbl-wrap{display:block;overflow-x:auto;width:100%}
+.ad table{border-collapse:collapse;width:100%}.ad td,.ad th{text-align:left;padding:9px 11px;border-bottom:1px solid #999;font-weight:700;font-size:13px;vertical-align:middle;white-space:nowrap}.ad td button{padding:4px 11px;font-size:12px}
 .ad td select{padding:4px 10px;font-size:12px;cursor:pointer}
-.sp-cell{display:flex;align-items:center;gap:6px}
+.sp-cell,.xp-cell,.pw-cell,.act-cell{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
 .sp-thumb{width:34px;height:34px;border:1px solid #000;border-radius:8px;background:#000;display:grid;place-items:center;overflow:hidden;flex-shrink:0;color:rgba(224,224,224,.45);font-size:9px}
 .sp-thumb img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .ad .sk-adm{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:8px;width:100%}
@@ -171,10 +171,8 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;ba
 .sk-adm-btns{display:flex;gap:4px;flex-wrap:wrap}
 .sk-adm-btns button{padding:3px 9px;font-size:11px}
 .sk-adm-btns button:disabled{opacity:.3;cursor:default}
-.xp-cell{display:flex;align-items:center;gap:5px}
-.xp-cell b{min-width:24px}
+.xp-cell b{min-width:26px}
 .ad input.xp-in{width:58px;padding:3px 8px;font-size:12px;text-align:center}
-.pw-cell{display:flex;align-items:center;gap:5px}
 .ad input.pw-in{width:105px;padding:3px 9px;font-size:12px}
 #adm-msg,#ae{font-size:12px;min-height:16px;font-weight:800}
 /* 확인 모달 (기존 모노크롬 톤 유지) */
@@ -1285,7 +1283,7 @@ async function drawAdmin(){const us=await net.send('users'),w=getWins();
  <h3>계정 관리</h3>
  <div><input id="ni" placeholder="아이디"><input id="np" placeholder="비밀번호"><input id="nn" placeholder="캐릭터 이름"><select id="nt"><option value="P">불사조 기사단</option><option value="D">죽음을 먹는 자</option></select><button id="na">추가</button></div><small id="ae"></small>
  <div><b>경험치 일괄 지급</b><select id="xp-scope"><option value="all">전체 유저</option><option value="P">불사조 기사단</option><option value="D">죽음을 먹는 자</option></select><input id="xp-amt" class="xp-in" type="number" value="5" min="-999" max="999"><button id="xp-bulk">일괄 적용</button><small>(음수 입력 시 차감, 최소 0 유지)</small></div>
- <div class="tbl-wrap"><table><tr><th>도트</th><th>아이디</th><th>비밀번호</th><th>캐릭터</th><th>진영</th><th>경험치 (임의 지급)</th><th>스킬 단계</th><th>오늘 취소</th><th></th></tr>${us.filter(u=>u.role!='admin').map(u=>{const img=sprites[u.id];return`<tr><td><div class="sp-cell"><div class="sp-thumb">${img?`<img src="${img}" alt="${esc(u.name)}">`:'없음'}</div><button class="sub" data-sp="${esc(u.id)}">${img?'변경':'등록'}</button>${img?`<button class="sub" data-sp-del="${esc(u.id)}" aria-label="도트 삭제">×</button>`:''}</div></td><td>${esc(u.id)}</td><td><div class="pw-cell"><input type="text" class="pw-in" data-pw-in="${esc(u.id)}" value="${esc(u.pw)}"><button class="sub" data-pw-save="${esc(u.id)}">변경</button></div></td><td>${esc(u.name)}</td><td><select data-team="${esc(u.id)}"><option value="P" ${u.team=='P'?'selected':''}>불사조</option><option value="D" ${u.team=='D'?'selected':''}>죽음</option></select></td><td><div class="xp-cell"><b>${u.xp}</b><input type="number" class="xp-in" data-xp-in="${esc(u.id)}" value="5" min="-999" max="999"><button class="sub" data-xp-add="${esc(u.id)}">적용</button></div></td><td>${Object.values(u.lv).join('/')}</td><td><div class="xp-cell"><b>${u.cancels}/${MAX_DAILY_CANCELS}</b><button class="${u.cancels>=MAX_DAILY_CANCELS?'':'sub'}" data-rc="${esc(u.id)}" ${u.cancels?'':'disabled'}>해제</button></div></td><td><button class="sub" data-r="${esc(u.id)}" data-nm="${esc(u.name)}">초기화</button> <button data-d="${esc(u.id)}" data-nm="${esc(u.name)}">삭제</button></td></tr>`}).join('')}</table></div>
+ <div class="tbl-wrap"><table><tr><th>도트</th><th>아이디</th><th>비밀번호</th><th>캐릭터</th><th>진영</th><th>경험치 (임의 지급)</th><th>스킬 단계</th><th>오늘 취소</th><th></th></tr>${us.filter(u=>u.role!='admin').map(u=>{const img=sprites[u.id];return`<tr><td><div class="sp-cell"><div class="sp-thumb">${img?`<img src="${img}" alt="${esc(u.name)}">`:'없음'}</div><button class="sub" data-sp="${esc(u.id)}">${img?'변경':'등록'}</button>${img?`<button class="sub" data-sp-del="${esc(u.id)}" aria-label="도트 삭제">×</button>`:''}</div></td><td>${esc(u.id)}</td><td><div class="pw-cell"><input type="text" class="pw-in" data-pw-in="${esc(u.id)}" value="${esc(u.pw)}"><button class="sub" data-pw-save="${esc(u.id)}">변경</button></div></td><td>${esc(u.name)}</td><td><select data-team="${esc(u.id)}"><option value="P" ${u.team=='P'?'selected':''}>불사조</option><option value="D" ${u.team=='D'?'selected':''}>죽음</option></select></td><td><div class="xp-cell"><b>${u.xp}</b><input type="number" class="xp-in" data-xp-in="${esc(u.id)}" value="5" min="-999" max="999"><button class="sub" data-xp-add="${esc(u.id)}">적용</button></div></td><td>${Object.values(u.lv).join('/')}</td><td><div class="xp-cell"><b>${u.cancels}/${MAX_DAILY_CANCELS}</b><button class="${u.cancels>=MAX_DAILY_CANCELS?'':'sub'}" data-rc="${esc(u.id)}" ${u.cancels?'':'disabled'}>해제</button></div></td><td><div class="act-cell"><button class="sub" data-r="${esc(u.id)}" data-nm="${esc(u.name)}">초기화</button><button data-d="${esc(u.id)}" data-nm="${esc(u.name)}">삭제</button></div></td></tr>`}).join('')}</table></div>
  ${(()=>{const au=us.find(u=>u.role=='admin');return au?`<div><b>관리자 비밀번호 (${esc(au.id)})</b><input type="text" class="pw-in" data-pw-in="${esc(au.id)}" value="${esc(au.pw)}"><button class="sub" data-pw-save="${esc(au.id)}">변경</button></div>`:''})()}
  <small>스킬 단계 순서: 스투페파이/인센디오/프로테고/치유/엑스펠리아무스. 진영 변경 시 기존 경험치·스킬·과거 전적은 유지되며, 진행 중인 전투에 참여 중인 캐릭터는 변경할 수 없습니다.</small>
  <small>도트 이미지: PNG/WebP/GIF (원본 최대 2MB, 128×128px 초과 시 픽셀 선명도를 유지해 자동 리사이징 · 최종 100KB 이하 별도 노드 저장)</small>
