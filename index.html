@@ -357,6 +357,7 @@ const ZERO = () => ({ stu: 0, inc: 0, pro: 0, hea: 0, exp: 0 });
 const OVERDRIVE_ROUND = 8; // 후반 가속(전투 격화) 발동 라운드
 const TURN_LIMIT_MS = 60000; // 턴당 제한 시간 1분(60초)
 const MAX_DAILY_PLAYS = 2; // 1인당 하루 최대 출전 횟수
+const MAX_DAILY_CANCELS = 3; // 1인당 하루 최대 신청 취소 횟수
 const SPRITE_MAX_RAW = 2 * 1024 * 1024; // 원본 파일 최대 2MB
 const SPRITE_MAX_PX = 128; // 도트 자동 리사이즈 상한 (54px 카드 기준 2배 이상 고화질 유지)
 const SPRITE_MAX_BYTES = 100 * 1024; // DB 저장 최종 상한 100KB
@@ -490,11 +491,11 @@ function norm(raw) {
   const allowSecond = raw && raw.allowSecond !== undefined ? !!raw.allowSecond : true;
   if (!raw || !raw.times) {
     const times = ['16:00', '17:00', '18:00', '19:00'];
-    return { day: today, times, auto: {}, users, history, dailyDone: {}, applyLock, allowSecond, S: initSlots(times, {}, users, applyLock) };
+    return { day: today, times, auto: {}, users, history, dailyDone: {}, dailyCancels: {}, applyLock, allowSecond, S: initSlots(times, {}, users, applyLock) };
   }
   const times = Array.isArray(raw.times) ? raw.times : Object.values(raw.times);
   const auto = raw.auto || {};
-  if (raw.day !== today) return { day: today, times, auto, users, history, dailyDone: {}, applyLock, allowSecond, S: initSlots(times, auto, users, applyLock) };
+  if (raw.day !== today) return { day: today, times, auto, users, history, dailyDone: {}, dailyCancels: {}, applyLock, allowSecond, S: initSlots(times, auto, users, applyLock) };
   const rawS = raw.S ? (Array.isArray(raw.S) ? raw.S : Object.values(raw.S)) : initSlots(times, auto, users, applyLock);
   const S = rawS.map((s, i) => ({
     n: s.n || i + 1,
@@ -504,7 +505,7 @@ function norm(raw) {
     x: s.x || 0,
     B: normB(s.B, s.n || i + 1)
   }));
-  return { day: raw.day, times, auto, users, history, dailyDone: raw.dailyDone || {}, applyLock, allowSecond, S };
+  return { day: raw.day, times, auto, users, history, dailyDone: raw.dailyDone || {}, dailyCancels: raw.dailyCancels || {}, applyLock, allowSecond, S };
 }
 
 const tg = u => u.hp <= 0 ? ['행동 불능'] : [...(u.inc ? [`일시 불능(${u.inc}T)`] : []), ...(u.hp < 30 ? ['빈사'] : []), ...(u.dot && u.dot.length ? [`지속 피해(${Math.max(...u.dot)}T)`] : [])];
@@ -818,7 +819,7 @@ function publishState(M) {
       }
     }
   }
-  net.emit('meta', { applyLock: !!M.applyLock, allowSecond: M.allowSecond !== false });
+  net.emit('meta', { applyLock: !!M.applyLock, allowSecond: M.allowSecond !== false, myCancels: (myUser && M.dailyCancels && M.dailyCancels[myUser.id]) || 0 });
   net.emit('history', M.history);
   net.emit('slots', M.S.map(s => ({ n: s.n, time: s.time, P: s.P.map(u => u.name), D: s.D.map(u => u.name), score: s.B ? [s.B.sc.P, s.B.sc.D] : [0, 0], status: st(s) })));
   const s = M.S[watchSlot - 1];
@@ -980,7 +981,13 @@ const net = {
       } else if (t === 'cancel') {
         const s = M.S[d.n - 1];
         if (!s || s.B) throw 0;
+        const wasIn = ['P', 'D'].some(tm => s[tm].some(x => x.id === myUser.id));
+        if (!wasIn) throw 0;
+        M.dailyCancels = M.dailyCancels || {};
+        const usedC = M.dailyCancels[myUser.id] || 0;
+        if (usedC >= MAX_DAILY_CANCELS) throw new Error(`하루 최대 ${MAX_DAILY_CANCELS}회까지만 신청을 취소할 수 있습니다.`);
         ['P', 'D'].forEach(tm => s[tm] = s[tm].filter(x => x.id !== myUser.id));
+        M.dailyCancels[myUser.id] = usedC + 1;
       } else if (t === 'upgrade') {
         const u = M.users.find(x => x.id === myUser.id);
         const k = d.skill, l = u ? (u.lv[k] || 0) : 99;
@@ -1087,6 +1094,7 @@ const net = {
       } else if (t === 'resetDay') {
         adm();
         M.dailyDone = {};
+        M.dailyCancels = {};
         M.S = initSlots(M.times, M.auto, M.users, M.applyLock);
       }
     });
@@ -1103,7 +1111,7 @@ const net = {
 
 /* ============ CLIENT ============ */
 const $=s=>document.querySelector(s),app=$('#app');
-let me=null,slots=[],hist=[],B=null,cur=0,sel={k:null,t:null},uploadTarget=null,modalCb=null,acting=false,meta={applyLock:false,allowSecond:true};
+let me=null,slots=[],hist=[],B=null,cur=0,sel={k:null,t:null},uploadTarget=null,modalCb=null,acting=false,meta={applyLock:false,allowSecond:true,myCancels:0};
 const STL={open:'모집 중',full:'정원 마감',live:'전투 진행 중',done:'종료',cancel:'미진행'};
 const getWins=()=>({P:hist.filter(h=>h.w=='P').length,D:hist.filter(h=>h.w=='D').length});
 let isLight = safeGet('vos_theme') === 'light';
@@ -1188,8 +1196,8 @@ function drawApply(){const ap=(t)=>{const[h]=t.split(':');return t+(+h>=12?' P.M
  ${meta.applyLock?'<div class="lock-bar">현재 전투 신청이 일시 잠금(준비 중) 상태입니다.</div>':''}
  <div class="win-bar"><span>불사조 기사단<b>${w.P}승</b></span><span>죽음을 먹는 자<b>${w.D}승</b></span><span>오늘 출전<b>${used}/${cap}회</b></span></div>
  <div class="au-bar"><a href="#upgrade">스킬 강화 ▶</a><a href="#history">전투 내역 ▶</a><label class="au">자정 자동 신청 <select id="au" ${meta.applyLock?'disabled':''}><option value="0">사용 안 함</option>${slots.map(s=>`<option value="${s.n}" ${me.auto==s.n?'selected':''}>${s.n}타임</option>`).join('')}</select></label><button class="ap-lo" data-theme-toggle>${isLight?'☾ 다크 모드':'☀ 라이트 모드'}</button><button class="ap-lo" id="lo">로그아웃</button></div>
- ${slots.map(s=>{const mine=inSlot(s),left=me.team?3-s[me.team].length:0,play=mine&&(s.status=='live'||s.status=='done'),canCancel=mine&&(s.status=='open'||s.status=='full'),need1h=!mine&&used==1&&meta.allowSecond,open2nd=need1h&&isWithinOneHour(s.time),canApply=!meta.applyLock&&!mine&&s.status=='open'&&!!me.team&&left>0&&!limitHit&&(!need1h||open2nd),dis=!(canCancel||canApply);
- const subTxt=canCancel&&s.status=='full'?'전투 시작 전 취소 가능':!mine&&meta.applyLock&&s.status=='open'?'신청 잠금 중':!mine&&limitHit&&s.status=='open'?`일일 출전 한도 도달 (${used}/${cap})`:need1h&&!open2nd&&s.status=='open'?'시작 1시간 전 공석 시 추가 오픈':open2nd&&s.status=='open'&&left>0?`2회차 추가 신청 가능 · 잔여 ${left}`:`진영 잔여 좌석 수: ${left}`;
+ ${slots.map(s=>{const mine=inSlot(s),left=me.team?3-s[me.team].length:0,play=mine&&(s.status=='live'||s.status=='done'),cancelsUsed=meta.myCancels||0,cancelHit=cancelsUsed>=MAX_DAILY_CANCELS,canCancel=mine&&(s.status=='open'||s.status=='full')&&!cancelHit,need1h=!mine&&used==1&&meta.allowSecond,open2nd=need1h&&isWithinOneHour(s.time),canApply=!meta.applyLock&&!mine&&s.status=='open'&&!!me.team&&left>0&&!limitHit&&(!need1h||open2nd),dis=!(canCancel||canApply);
+ const subTxt=mine&&(s.status=='open'||s.status=='full')&&cancelHit?`일일 취소 한도 도달 (${cancelsUsed}/${MAX_DAILY_CANCELS}) · 운영진 문의`:canCancel&&s.status=='full'?`전투 시작 전 취소 가능 (오늘 취소 ${cancelsUsed}/${MAX_DAILY_CANCELS})`:!mine&&meta.applyLock&&s.status=='open'?'신청 잠금 중':!mine&&limitHit&&s.status=='open'?`일일 출전 한도 도달 (${used}/${cap})`:need1h&&!open2nd&&s.status=='open'?'시작 1시간 전 공석 시 추가 오픈':open2nd&&s.status=='open'&&left>0?`2회차 추가 신청 가능 · 잔여 ${left}`:`진영 잔여 좌석 수: ${left}`;
  return`<section class="sl"><div class="hd"><span>${s.n}타임</span><span class="tm">${ap(s.time)}</span></div>
  <div class="scb"><span>SCORE</span><div class="nums"><b>${s.score[0]}</b><b>${s.score[1]}</b></div><small>PHOENIX · DEATH EATER</small></div>
  <div class="nm"><i>신청 현황</i><div>${pills(s.P)}${pills(s.D)}</div></div>
@@ -1221,7 +1229,7 @@ app.onchange=async e=>{
 
 app.onclick=async e=>{if(e.target.closest('[data-theme-toggle]')){applyTheme(!isLight);return}
  const b=e.target.closest('button[data-a]'),f=e.target.closest('[data-f]');
- if(b){const n=+b.dataset.n,a=b.dataset.a;if(a=='watch')location.hash='#battle/'+n;else net.send(a,{n}).catch(()=>{})}
+ if(b){const n=+b.dataset.n,a=b.dataset.a;if(a=='watch')location.hash='#battle/'+n;else if(a=='cancel'){const cUsed=meta.myCancels||0;askConfirm(`${n}타임 전투 신청을 취소할까요? (오늘 취소 ${cUsed}/${MAX_DAILY_CANCELS}회 사용)`,()=>net.send('cancel',{n}).catch(()=>{}))}else net.send(a,{n}).catch(()=>{})}
  const up=e.target.closest('[data-up]');if(up)net.send('upgrade',{skill:up.dataset.up}).then(drawUp).catch(()=>{});
  if(e.target.dataset.pwSave){const id=e.target.dataset.pwSave,inp=document.querySelector(`[data-pw-in="${id}"]`),pw=inp?inp.value.trim():'';net.send('setPw',{id,pw}).then(msg=>{if(me&&id===me.id){safeSSSet('vos_sess',JSON.stringify({id,pw}));if(safeGet('vos_auth'))safeSet('vos_auth',JSON.stringify({id,pw}))}if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'비밀번호 변경에 실패했습니다.'));return}
  if(e.target.dataset.xpAdd){const id=e.target.dataset.xpAdd,inp=document.querySelector(`[data-xp-in="${id}"]`),delta=inp?parseInt(inp.value,10):0;net.send('giveXp',{id,delta}).then(msg=>{if(typeof msg==='string')admMsg(msg);drawAdmin()}).catch(err=>admMsg(err&&err.message?err.message:'경험치 지급에 실패했습니다.'));return}
